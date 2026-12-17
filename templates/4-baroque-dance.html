@@ -495,7 +495,7 @@ html.gate-on .card{opacity:0}
     <p style="margin:0 0 14px" data-v="Дайте нам знать, пожалуйста, как только определитесь с планами">Дай нам знать, пожалуйста, как только определишься с планами</p>
     <p class="small" style="margin:0 0 12px">Просим ответить до <b>{{reg_date}}</b></p>
     <div class="rsvp">
-      <a class="btn" id="yes" href="https://t.me/{{telegram}}" target="_blank" rel="noopener"><span class="cmd">git push --yes ♥</span><span class="big">Да, смогу</span></a>
+      <a class="btn" id="yes" href="{{chat_url}}" target="_blank" rel="noopener"><span class="cmd">git push --yes ♥</span><span class="big">Да, смогу</span></a>
       <a class="btn ghost" id="no" href="https://t.me/{{telegram}}"><span class="cmd">git stash</span><span class="big">Нет, не смогу</span></a>
     </div>
     <p class="small"><span data-v="Вопросы? Напишите нам в личные сообщения">Вопросы? Напиши нам в личные сообщения</span>: <a class="contact" href="https://t.me/{{telegram}}" target="_blank" rel="noopener">@{{telegram}}</a><br>Общий чат гостей: <a class="contact" href="{{chat_url}}" target="_blank" rel="noopener">вступить в группу в Telegram</a></p>
@@ -609,8 +609,7 @@ html.gate-on .card{opacity:0}
     a.href = 'https://t.me/{{telegram}}?text=' + encodeURIComponent(text);
     a.target = '_blank'; a.rel = 'noopener';
   }
-  link('yes', 'Привет! ' + (guest ? 'Это ' + guest + '. ' : '') + (plural ? 'Мы с радостью придём' : 'Я с радостью приду') + ' на праздник {{date}}! ❤');
-  link('no', 'Привет! ' + (guest ? 'Это ' + guest + '. ' : '') + 'К сожалению, ' + (plural ? 'не сможем прийти' : 'не смогу прийти') + ' на праздник {{date}}, но поздравляем вас! ❤');
+  link('no', plural ? 'Простите, на эти даты прийти не сможем' : 'Прости, на эти даты прийти не смогу');
 
   /* --- Яндекс Карты: на телефоне пробуем открыть приложение, иначе сайт --- */
   var ym = $('ymaps');

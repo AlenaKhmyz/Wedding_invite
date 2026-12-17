@@ -512,7 +512,7 @@ html.cv-closed .cv-seal{opacity:1;transform:scale(1);transition:opacity .3s .35s
     <p style="margin:0 0 14px" data-v="Дайте нам знать, пожалуйста, как только определитесь с планами">Дай нам знать, пожалуйста, как только определишься с планами</p>
     <p class="small" style="margin:0 0 12px">Просим ответить до <b>20 февраля 2027</b></p>
     <div class="rsvp">
-      <a class="btn" id="yes" href="https://t.me/S1MM1_S1MM1" target="_blank" rel="noopener"><span class="cmd">git push --yes ♥</span><span class="big">Да, смогу</span></a>
+      <a class="btn" id="yes" href="https://t.me/+aV39eW7WNgljMDUy" target="_blank" rel="noopener"><span class="cmd">git push --yes ♥</span><span class="big">Да, смогу</span></a>
       <a class="btn ghost" id="no" href="https://t.me/S1MM1_S1MM1"><span class="cmd">git stash</span><span class="big">Нет, не смогу</span></a>
     </div>
     <p class="small"><span data-v="Вопросы? Напишите нам в личные сообщения">Вопросы? Напиши нам в личные сообщения</span>: <a class="contact" href="https://t.me/S1MM1_S1MM1" target="_blank" rel="noopener">@S1MM1_S1MM1</a><br>Общий чат гостей: <a class="contact" href="https://t.me/+aV39eW7WNgljMDUy" target="_blank" rel="noopener">вступить в группу в Telegram</a></p>
@@ -1128,8 +1128,7 @@ html.cv-closed .cv-seal{opacity:1;transform:scale(1);transition:opacity .3s .35s
     a.href = 'https://t.me/S1MM1_S1MM1?text=' + encodeURIComponent(text);
     a.target = '_blank'; a.rel = 'noopener';
   }
-  link('yes', 'Привет! ' + (guest ? 'Это ' + guest + '. ' : '') + (plural ? 'Мы с радостью придём' : 'Я с радостью приду') + ' на праздник 6–8 марта 2027! ❤');
-  link('no', 'Привет! ' + (guest ? 'Это ' + guest + '. ' : '') + 'К сожалению, ' + (plural ? 'не сможем прийти' : 'не смогу прийти') + ' на праздник 6–8 марта 2027, но поздравляем вас! ❤');
+  link('no', plural ? 'Простите, на эти даты прийти не сможем' : 'Прости, на эти даты прийти не смогу');
 
   /* --- Яндекс Карты: на телефоне пробуем открыть приложение, иначе сайт --- */
   var ym = $('ymaps');
