@@ -1,0 +1,17 @@
+<style>
+/* занавес: две створки смыкаются и размыкаются при входе и при переходах между страницами */
+html:before,html:after{content:"";position:fixed;top:0;bottom:0;width:50.4%;z-index:500;pointer-events:none;will-change:transform;
+  transition:transform .95s cubic-bezier(.65,0,.35,1) .08s}
+html:before{left:0;transform:translateX(-103%);
+  background:linear-gradient(270deg,#8a929b 0,#8a929b 3px,transparent 3px),linear-gradient(270deg,#3f464f44,transparent 70px),
+    repeating-linear-gradient(90deg,#d9dee4 0,#f6f7f9 20px,#c3cad3 42px,#e6eaee 62px)}
+html:after{right:0;transform:translateX(103%);
+  background:linear-gradient(90deg,#8a929b 0,#8a929b 3px,transparent 3px),linear-gradient(90deg,#3f464f44,transparent 70px),
+    repeating-linear-gradient(90deg,#c3cad3 0,#e6eaee 20px,#d9dee4 42px,#f6f7f9 62px)}
+html.cv-closed:before,html.cv-closed:after{transform:none;pointer-events:auto;transition-duration:.6s;transition-delay:0s}
+.cv-seal{position:fixed;left:50%;top:50%;z-index:501;width:70px;height:70px;margin:-35px 0 0 -35px;border-radius:50%;display:flex;align-items:center;justify-content:center;
+  font-size:30px;color:#fff;background:radial-gradient(circle at 35% 30%,#8a929b,#3f464f);box-shadow:0 8px 22px #3f464f88,inset 0 2px 3px #ffffff66;
+  opacity:0;transform:scale(.4);pointer-events:none;transition:opacity .25s,transform .35s}
+html.cv-closed .cv-seal{opacity:1;transform:scale(1);transition:opacity .3s .35s,transform .45s .35s cubic-bezier(.2,1.4,.4,1)}
+</style>
+<script>try{if(sessionStorage.getItem('cv')==='1'){sessionStorage.removeItem('cv');document.documentElement.className+=' cv-closed'}}catch(e){}</script>

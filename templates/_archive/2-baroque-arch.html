@@ -1,0 +1,24 @@
+<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Приглашение для {{name}}</title><link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@400;700&family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Pinyon+Script&family=Playfair+Display:ital,wght@0,500;1,500&display=swap" rel="stylesheet">
+<style>
+body{margin:0;min-height:100vh;display:flex;justify-content:center;padding:34px 12px;font-family:'Playfair Display',serif;color:#42474d;background:radial-gradient(circle at 50% 0,#fff,#dfe3e7 70%)}
+.card{position:relative;max-width:520px;width:100%;box-sizing:border-box;background:linear-gradient(#fff,#f6f7f9);border-radius:260px 260px 10px 10px;border:2px solid #b4bbc2;padding:110px 40px 60px;text-align:center;box-shadow:inset 0 0 0 10px #fff,inset 0 0 0 11px #c4cad0,0 18px 50px #0002}
+.silver{background:linear-gradient(110deg,#5f666e 0%,#aeb5bc 30%,#6b727a 50%,#c3c9cf 70%,#5f666e 100%);background-size:250% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:sh 6s linear infinite}@keyframes sh{to{background-position:-250% 0}}.corner{position:absolute;width:70px;height:70px;color:#9aa1a9}.tl{top:14px;left:14px}.tr{top:14px;right:14px;transform:scaleX(-1)}.bl{bottom:14px;left:14px;transform:scaleY(-1)}.br{bottom:14px;right:14px;transform:scale(-1)}.orn{display:flex;align-items:center;gap:12px;color:#9aa1a9;margin:22px 0;font-size:22px}.orn:before,.orn:after{content:"";flex:1;height:1px;background:linear-gradient(90deg,transparent,#aeb5bc,transparent)}
+.crest{position:absolute;top:34px;left:50%;transform:translateX(-50%);font-size:46px}
+.hi{font-family:'Pinyon Script',cursive;font-size:34px}
+.names{font-family:'Cinzel Decorative',serif;font-size:36px;line-height:1.3;margin:16px 0;letter-spacing:2px}
+.names i{font-family:'Pinyon Script',cursive;font-size:36px;font-style:normal;display:block}
+.when{font-size:25px;font-style:italic}
+p{line-height:1.6;margin:6px 0;font-size:18px}.s{font-size:15px;opacity:.7}
+.frame{margin:24px 0;padding:16px;border:1px solid #b4bbc2;border-radius:90px 90px 8px 8px;background:#fff}
+</style></head><body><svg width="0" height="0" style="position:absolute"><symbol id="c" viewBox="0 0 100 100"><path d="M4 96V30C4 14 18 4 34 4H96M13 96V34C13 24 24 13 34 13H96M24 44C24 32 36 26 46 31C56 36 52 49 42 48C34 47 35 38 41 39M4 60C14 60 18 52 16 44M60 4C60 14 68 18 76 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><circle cx="34" cy="34" r="3" fill="currentColor"/></symbol></svg><div class="card">
+<div class="crest silver">⚜</div>
+<div class="hi silver">{{greeting}} {{name}},</div>
+<p>с радостью приглашаем вас на нашу свадьбу</p>
+<div class="names silver">{{bride}}<i>и</i>{{groom}}</div>
+<div class="orn">✦</div>
+<div class="when">{{date}}, {{time}}</div>
+<p>{{place}}</p><p class="s">{{address}}</p>
+<div class="frame"><p>Дресс-код: {{dresscode}}</p><p style="font-style:italic">{{note}}</p></div>
+<p class="s">Ответьте, пожалуйста, до {{rsvp_until}}<br>{{contact}}</p>
+</div></body></html>

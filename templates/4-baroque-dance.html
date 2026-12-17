@@ -1,0 +1,852 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#d9dde3">
+<title>Приглашение на свадьбу — {{bride}} &amp; {{groom}}</title>
+<meta name="description" content="{{bride}} и {{groom}} приглашают на свадьбу: {{date}}, {{place}}.">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="ru_RU">
+<meta property="og:title" content="Приглашение на свадьбу — {{bride}} &amp; {{groom}}">
+<meta property="og:image" content="{{site_url}}preview.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta property="og:description" content="{{date}} · {{place}}. Нажми, чтобы открыть приглашение.">
+<!--
+  Привет, коллега! 👋
+  Эта открытка собрана из одного HTML-файла: ни картинок, ни библиотек.
+  Барочный зал и танцующая пара — чистый SVG + CSS-анимации, искры — canvas, отсчёт — ванильный JS.
+  Цвета кожи и волос героев меняются в :root (--skin, --hairB, --hairG, --eyeB, --eyeG).
+  Пасхалка: попробуй Konami-код ↑ ↑ ↓ ↓ ← → ← → B A
+-->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Playfair+Display:ital,wght@0,500;0,700;1,500&family=Marck+Script&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+<script>document.documentElement.className+=' js'</script>
+<style>
+:root{--ink:#3f464f;--ink2:#6b737c;--s1:#ffffff;--s2:#dfe3e8;--s3:#aeb5bc;--s4:#8a929b;--s5:#5f666e;--graph:#1f242c;
+  --skin:#f4d6c2;--hairB:#5a2d22;--hairB2:#8a4b37;--eyeB:#8aa6b0;--hairG:#b48a62;--hairG2:#8c6a48;--eyeG:#7d8159}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;min-height:100vh;padding:clamp(10px,3vw,40px) clamp(8px,3vw,24px);display:flex;justify-content:center;
+  font-family:'Cormorant Garamond',Georgia,'Times New Roman',serif;color:var(--ink);font-size:clamp(17px,2.6vw,20px);
+  background:#dfe3e8 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='60' height='80' viewBox='0 0 60 80'%3E%3Cg fill='none' stroke='%238a929b' stroke-width='1.1' stroke-linecap='round'%3E%3Cpath d='M30 4C22 16 14 20 14 30C14 38 22 40 30 34C38 40 46 38 46 30C46 20 38 16 30 4Z'/%3E%3Cpath d='M30 38V76M14 54C20 54 26 50 30 44C34 50 40 54 46 54M18 68C24 64 28 68 30 72C32 68 36 64 42 68'/%3E%3Cpath d='M0 44C6 44 10 40 12 34M60 44C54 44 50 40 48 34M0 4C6 6 10 12 8 18M60 4C54 6 50 12 52 18'/%3E%3C/g%3E%3C/svg%3E") 0 0/84px 112px fixed;overflow-x:hidden;position:relative}
+body:before{content:"";position:fixed;inset:0;pointer-events:none;background:radial-gradient(ellipse at 50% 35%,#ffffffcc 0,#e9ecf055 55%,#9aa3ad99 100%)}
+.silver{background:linear-gradient(110deg,#5f666e 0%,#aeb5bc 28%,#6b727a 50%,#c3c9cf 72%,#5f666e 100%);background-size:250% 100%;
+  -webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent;animation:shine 7s linear infinite}
+@keyframes shine{to{background-position:-250% 0}}
+.card{position:relative;width:100%;max-width:620px;padding:0 clamp(18px,6vw,48px) 36px;text-align:center;
+  background:linear-gradient(180deg,#fff 0,#f8f9fb 50%,#eef0f3 100%);
+  border-radius:min(310px,50vw) min(310px,50vw) 14px 14px;border:3px double var(--s4);
+  box-shadow:inset 0 0 0 7px #fff,inset 0 0 0 8px var(--s3),inset 0 0 70px #c9cfd655,0 0 0 6px #ffffffaa,0 0 0 7px var(--s3),0 30px 80px #3f464f55;overflow:hidden}
+.card:before{content:"";position:absolute;inset:0;opacity:.16;pointer-events:none;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='60' height='80' viewBox='0 0 60 80'%3E%3Cg fill='none' stroke='%238a929b' stroke-width='1.1' stroke-linecap='round'%3E%3Cpath d='M30 4C22 16 14 20 14 30C14 38 22 40 30 34C38 40 46 38 46 30C46 20 38 16 30 4Z'/%3E%3Cpath d='M30 38V76M14 54C20 54 26 50 30 44C34 50 40 54 46 54M18 68C24 64 28 68 30 72C32 68 36 64 42 68'/%3E%3Cpath d='M0 44C6 44 10 40 12 34M60 44C54 44 50 40 48 34M0 4C6 6 10 12 8 18M60 4C54 6 50 12 52 18'/%3E%3C/g%3E%3C/svg%3E") 0 0/60px 80px}
+.corner{position:absolute;width:clamp(48px,13vw,84px);height:auto;color:var(--s4)}
+.c-bl{bottom:14px;left:14px;transform:scaleY(-1)}.c-br{bottom:14px;right:14px;transform:scale(-1)}
+.hero{position:relative;margin:0 auto;max-width:440px;padding-top:clamp(26px,7vw,50px)}
+.stage{display:block;width:100%;height:auto;overflow:visible;cursor:pointer;-webkit-user-select:none;user-select:none}
+.skin{fill:var(--skin)}.hairB{fill:var(--hairB)}.hairB2{fill:var(--hairB2)}.hairG{fill:var(--hairG)}.hairG2{fill:var(--hairG2)}.eyeB{fill:var(--eyeB)}.eyeG{fill:var(--eyeG)}
+/* ---------- пара: вальс-вращение ---------- */
+.couple{transform-origin:150px 372px;animation:drift 6s ease-in-out infinite alternate}
+.skirt{transform-origin:192px 204px;animation:swirl 2.4s cubic-bezier(.45,0,.55,1) infinite alternate}
+.bbody{transform-origin:192px 200px;animation:turn 2.4s cubic-bezier(.45,0,.55,1) infinite alternate}
+.hair{transform-origin:192px 96px;animation:hairfly 2.4s cubic-bezier(.45,0,.55,1) infinite alternate}
+.legL{transform-origin:92px 214px;animation:step 1.2s ease-in-out infinite}
+.legR{transform-origin:110px 214px;animation:step 1.2s ease-in-out infinite;animation-delay:-.6s}
+.gbody{animation:bob 1.2s ease-in-out infinite}
+.quiff{transform-origin:100px 80px;animation:quiff 2.4s ease-in-out infinite alternate}
+.tw{animation:twinkle 2.4s ease-in-out infinite;transform-box:fill-box;transform-origin:center}.tw:nth-child(2n){animation-delay:-.8s}.tw:nth-child(3n){animation-delay:-1.6s}
+.heart{opacity:0;animation:rise 4s ease-in infinite}.h2{animation-delay:1.3s}.h3{animation-delay:2.6s}
+.chand{transform-origin:150px 0;animation:swing 6s ease-in-out infinite alternate}
+.floor-glow{animation:ring 5s ease-in-out infinite alternate;transform-origin:150px 400px}
+@keyframes drift{from{transform:translateX(-8px) rotate(-1.4deg)}to{transform:translateX(8px) rotate(1.4deg)}}
+@keyframes swirl{from{transform:scaleX(.78) skewX(-4deg)}to{transform:scaleX(1.06) skewX(5deg)}}
+@keyframes turn{from{transform:scaleX(.9)}to{transform:scaleX(1)}}
+@keyframes hairfly{from{transform:rotate(-7deg) scaleX(.9)}to{transform:rotate(9deg) scaleX(1.06)}}
+@keyframes step{0%,100%{transform:rotate(-5deg)}50%{transform:rotate(6deg)}}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}
+@keyframes quiff{from{transform:rotate(-3deg)}to{transform:rotate(3deg)}}
+@keyframes twinkle{0%,100%{opacity:.2;transform:scale(.6)}50%{opacity:1;transform:scale(1.15)}}
+@keyframes rise{0%{opacity:0;transform:translateY(0) scale(.5)}15%{opacity:1}100%{opacity:0;transform:translateY(-60px) scale(1.2)}}
+@keyframes swing{from{transform:rotate(-2deg)}to{transform:rotate(2deg)}}
+@keyframes ring{from{transform:scaleX(.92)}to{transform:scaleX(1.04)}}
+/* ---------- текст ---------- */
+.hi{font-family:'Marck Script','Playfair Display',cursive;font-size:clamp(26px,6vw,36px);margin:10px 0 2px;line-height:1.2}
+.lead{margin:4px 0 0;font-style:italic;font-size:1.05em;color:var(--ink2)}
+.names{font-family:'Playfair Display',Georgia,serif;font-weight:700;font-size:clamp(34px,9.5vw,58px);line-height:1.1;margin:10px 0 4px;letter-spacing:.04em;text-transform:uppercase}
+.names i{display:block;font-family:'Marck Script',cursive;font-weight:400;font-size:.6em;text-transform:none;margin:2px 0;letter-spacing:0}
+.when{font-family:'Playfair Display',serif;font-style:italic;font-size:clamp(20px,5vw,28px);margin:8px 0 0}
+.dv{display:block;margin:22px auto;width:min(260px,72%);height:auto;color:var(--s4)}
+h2{font-family:'Playfair Display',serif;font-weight:500;font-size:clamp(14px,3.4vw,17px);letter-spacing:.3em;text-transform:uppercase;margin:0 0 14px;color:var(--s5)}
+h2:before,h2:after{content:"";display:inline-block;width:clamp(16px,6vw,34px);height:1px;background:var(--s3);vertical-align:middle;margin:0 12px}
+.note{margin:22px 0 0;padding:16px 18px;border:3px double var(--s3);border-radius:70px 70px 10px 10px;background:#fff;font-style:italic;box-shadow:0 4px 18px #3f464f14}
+.note p{margin:4px 0}
+.note .note2{margin-top:16px;padding-top:16px;border-top:1px solid var(--s3)}
+/* ---------- «программистские» блоки ---------- */
+.mono{font-family:'JetBrains Mono',ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:clamp(11.5px,3vw,14px);text-align:left;line-height:1.65}
+.win{border:1px solid var(--s4);border-radius:10px;background:var(--graph);box-shadow:0 0 0 3px #fff,0 0 0 4px var(--s4),0 14px 34px #3f464f55;overflow:hidden;margin:0}
+.win .bar{display:flex;gap:6px;align-items:center;padding:8px 12px;background:linear-gradient(#e9ecf0,#c9cfd6);border-bottom:1px solid var(--s4);color:var(--s5);font-size:11px}
+.win .bar b{width:10px;height:10px;border-radius:50%;background:#aeb5bc;box-shadow:inset 0 1px 1px #fff9}
+.win .bar span{margin-left:8px}
+.win pre{margin:0;padding:14px 16px;white-space:pre-wrap;word-break:break-word;color:#dde2e8}
+.k{color:#9db8ff}.s{color:#b6e3c3}.n{color:#ffd9a0}.c{color:#7f8995;font-style:italic}.f{color:#e9edf2;font-weight:700}.pr{color:#aeb5bc}
+.cd{display:flex;justify-content:center;gap:clamp(4px,1.6vw,10px);padding:6px 0 4px;text-align:center}
+.cd div{min-width:3.4em}.cd b{display:block;font-size:clamp(24px,7vw,36px);color:#fff;font-weight:700;text-shadow:0 0 14px #cfd6de}
+.cd span{font-size:.8em;color:#9aa3ad}
+.cd em{font-style:normal;font-size:clamp(24px,7vw,36px);font-weight:700;color:#9aa3ad;text-shadow:0 0 10px #cfd6de}
+.cur{display:inline-block;width:.6em;height:1.1em;background:#e9edf2;vertical-align:-.2em;animation:blink 1s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+.log span.h{color:#ffd9a0}.log .d{color:#7f8995}.log .tag{color:#b6e3c3}
+.log p{margin:0;padding:2px 0}
+.tl{list-style:none;margin:0;padding:0;text-align:left;position:relative}
+.tl:before{content:"";position:absolute;left:11px;top:8px;bottom:8px;width:1px;background:linear-gradient(var(--s4),#aeb5bc22)}
+.tl li{position:relative;padding:0 0 20px 38px}.tl li:last-child{padding-bottom:0}
+.tl li:before{content:"";position:absolute;left:4px;top:5px;width:15px;height:15px;transform:rotate(45deg);background:#fff;border:2px solid var(--s4);box-shadow:0 0 12px #aeb5bc}
+.tl time{display:block;font-family:'JetBrains Mono',ui-monospace,Menlo,monospace;font-size:.72em;letter-spacing:.04em;color:var(--s4)}
+.tl b{display:block;font-family:'Playfair Display',serif;font-weight:500;font-size:1.15em;margin:2px 0;color:var(--ink)}
+.tl p{margin:2px 0}
+.badge{display:inline-block;margin-top:6px;padding:2px 10px;border:1px dashed var(--s4);border-radius:99px;font-size:.78em;color:var(--s5)}
+.chk{list-style:none;margin:0;padding:0;text-align:left}
+.chk li{margin:0 0 8px}
+.chk label{display:flex;gap:12px;align-items:flex-start;padding:11px 14px;border:1px solid var(--s3);border-radius:12px;background:#fff;cursor:pointer;transition:background .2s,box-shadow .2s}
+.chk label:hover{background:#f4f6f8;box-shadow:0 4px 14px #3f464f1a}
+.chk input{appearance:none;-webkit-appearance:none;flex:none;width:20px;height:20px;margin-top:2px;border:1.5px solid var(--s4);border-radius:5px;background:#fff;cursor:pointer;position:relative}
+.chk input:checked{background:var(--s5);border-color:var(--s5)}
+.chk input:checked:after{content:"✓";position:absolute;inset:0;text-align:center;line-height:18px;font-size:14px;font-weight:700;color:#fff}
+.chk input:checked+span{opacity:.5;text-decoration:line-through}
+.chk span{line-height:1.4}
+.emo{font-style:normal;line-height:0;display:inline-block;vertical-align:baseline}
+.chk em{display:block;font-size:.82em;line-height:1.4;color:var(--ink2)}
+.maps{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:16px}
+.maps.top{margin:0 0 16px}
+.ic{width:1.25em;height:1.25em;vertical-align:-.28em;margin-right:8px;flex:none}
+.maps .btn{display:inline-flex;align-items:center}
+.venue{background:#fff;border:1px solid var(--s4);border-radius:14px;padding:20px 18px;box-shadow:0 4px 18px #3f464f14;text-align:center}
+.vlabel{font-size:.72em;letter-spacing:.2em;text-transform:uppercase;color:var(--ink2);margin-bottom:4px}
+.vname{font-family:'Playfair Display',serif;font-size:clamp(22px,6vw,28px);line-height:1.2;margin:0 0 16px;color:var(--graph)}
+.vinfo{list-style:none;margin:16px 0 0;padding:14px 0 0;border-top:1px solid var(--s4);font-size:clamp(14px,3.8vw,16px);line-height:1.5;color:var(--graph)}
+.vinfo li{margin:6px 0}
+.vaddr{font-style:normal;font-size:clamp(15px,4.2vw,17px);line-height:1.5;color:var(--graph)}
+.vwin{text-align:left}
+.vt{padding:14px 16px;font-family:'JetBrains Mono',ui-monospace,Menlo,monospace;font-size:clamp(12px,3.3vw,14px);line-height:1.55;color:#dde2e8}
+.vt address{font-style:normal}
+.vc{color:#7f8995;margin-top:10px}.vc:first-child{margin-top:0}
+.vbig{font-family:'Playfair Display',serif;font-size:clamp(20px,5.6vw,26px);line-height:1.25;color:#fff;margin:2px 0}
+.vaddr2{font-size:clamp(13px,3.6vw,15px);color:#b6e3c3;margin:2px 0}
+.vout{color:#dde2e8;margin:2px 0}.vperm{color:#7f8995;margin-right:8px;font-size:.85em}
+.dress{margin:0;padding:18px;border:3px double var(--s3);border-radius:70px 70px 12px 12px;background:#fff;box-shadow:0 4px 18px #3f464f14}
+.dress p{margin:4px 0}
+.dpart+.dpart{margin-top:16px;padding-top:16px;border-top:1px solid var(--s3)}
+.dlabel{font-size:.72em;letter-spacing:.2em;text-transform:uppercase;color:var(--ink2);margin-bottom:6px}
+.rsvp{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin-top:6px}
+.btn{font-family:'JetBrains Mono',ui-monospace,Menlo,Consolas,monospace;font-size:clamp(12px,3.2vw,14px);cursor:pointer;text-decoration:none;display:inline-block;
+  padding:13px 20px;border-radius:999px;border:1px solid var(--s4);color:var(--graph);background:linear-gradient(135deg,#fff,#cfd5dc 55%,#f4f6f8);
+  font-weight:700;box-shadow:0 4px 18px #3f464f33;transition:transform .15s,box-shadow .15s}
+.btn:hover,.btn:focus{transform:translateY(-2px);box-shadow:0 8px 26px #3f464f55;outline:none}
+.rsvp .btn{text-align:center;line-height:1.25;display:inline-flex;flex-direction:column;justify-content:center;min-width:min(100%,210px);padding-top:12px;padding-bottom:12px}
+.rsvp .btn .big{order:-1;font-size:clamp(19px,5.4vw,23px);font-weight:700;margin:0 0 4px;font-family:'Playfair Display',Georgia,serif}
+.rsvp .btn .cmd{font-size:clamp(11px,3vw,12px);opacity:.75}
+.btn .cmd{display:block;font-size:clamp(17px,4.8vw,21px)}
+.btn .big{display:block;font-size:clamp(11px,3vw,13px);font-weight:400;margin-top:4px}
+.btn.ghost{background:#fff;color:var(--s5);box-shadow:none}
+.contact{color:inherit;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+.contact:hover,.contact:focus{color:var(--graph);text-decoration:underline;text-underline-offset:4px}
+.btn.ghost:hover,.btn.ghost:focus{background:#fff;border-color:var(--s5)}.btn:active{transform:scale(.97)}
+.more:hover{background:#fff;box-shadow:0 8px 24px #3f464f66}
+.lv:not(.off):hover{transform:scale(1.15)}
+.foot a:not(.lv):hover{text-decoration:underline}
+.small{font-size:.8em;color:var(--ink2);margin:14px 0 0}
+.cats{margin:44px auto 0;text-align:center}
+.cat{display:block;margin:0 auto;padding:0;width:min(300px,78%);background:none;border:0;cursor:pointer;-webkit-user-select:none;user-select:none;transition:transform .2s}
+.cat img{display:block;width:100%;height:auto;border-radius:150px 150px 14px 14px;border:3px double var(--s4);padding:5px;background:#fff;
+  box-shadow:0 0 0 3px #fff,0 0 0 4px var(--s3),0 14px 34px #3f464f55}
+.cat:hover,.cat:focus{transform:translateY(-3px) rotate(-1deg);outline:none}.cat:active{transform:scale(.97)}
+.cats p{margin:12px 0 0;font-family:'JetBrains Mono',ui-monospace,Menlo,monospace;font-size:12px;color:var(--ink2)}
+.pet{display:inline-block;margin-top:2px;padding:14px 18px;background:none;border:0;border-radius:999px;cursor:pointer;font:inherit;font-family:'JetBrains Mono',ui-monospace,Menlo,monospace;font-size:12px;color:var(--ink2);-webkit-user-select:none;user-select:none;transition:.2s}
+.pet:hover,.pet:focus{color:var(--s5);background:#ffffffaa;outline:none}.pet:active{transform:scale(.95)}
+.lv{color:inherit;text-decoration:none;display:inline-block;font-size:1.7em;line-height:1;vertical-align:-.12em;padding:18px 16px;margin:-18px -16px;position:relative;z-index:1}
+.lv:not(.off){cursor:pointer;color:#b87f88}
+.lv:not(.off):hover,.lv:not(.off):focus{outline:none;color:#c4505f}
+.lv.off{cursor:default;pointer-events:none}.lv.pulse{animation:beat 1s ease-in-out infinite;color:#c4505f!important}
+@keyframes beat{0%,100%{transform:scale(1)}50%{transform:scale(1.5)}}
+.foot{margin-top:52px;padding:0 clamp(40px,12vw,76px);font-size:.78em;color:var(--ink2)}
+.kpad{display:none;margin:12px auto 0;max-width:260px}
+.kpad .kr{display:flex;justify-content:center;gap:6px;margin:6px 0}
+.kpad button{min-width:44px;height:44px;border-radius:12px;border:1px solid var(--s4,#aeb5bc);background:#ffffffcc;color:var(--ink,#2b3138);font:700 16px 'JetBrains Mono',ui-monospace,Menlo,monospace;cursor:pointer;padding:0 8px;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+.kpad button:active{transform:scale(.92);background:#fff}
+.kpad small{display:block;margin-top:6px;font-size:11px;color:var(--s5,#5f666e);letter-spacing:.04em}
+@media (max-width:1024px){.kpad{display:block}.kkeys{display:none}}
+.foot code{font-family:'JetBrains Mono',ui-monospace,Menlo,monospace;color:var(--s5)}
+.gate{position:fixed;inset:0;z-index:100;display:flex;align-items:center;justify-content:center;padding:18px;text-align:center;
+  background:radial-gradient(ellipse at 50% 35%,#fff 0,#e9ecf0 55%,#aeb5bc 100%);transition:opacity .7s,visibility 0s .7s}
+.gate.off{opacity:0;visibility:hidden;pointer-events:none}
+.gate-in{width:min(380px,100%);padding:38px 22px 30px;border:3px double var(--s3);border-radius:190px 190px 16px 16px;background:linear-gradient(#fff,#f1f3f6);
+  box-shadow:inset 0 0 0 6px #fff,inset 0 0 0 7px var(--s2),0 20px 60px #3f464f55;animation:gatein .9s cubic-bezier(.2,.8,.2,1)}
+@keyframes gatein{from{opacity:0;transform:translateY(24px) scale(.97)}}
+.gate-seal{width:62px;height:62px;margin:6px auto 14px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:28px;color:#fff;
+  background:radial-gradient(circle at 35% 30%,#8a929b,#3f464f);box-shadow:0 6px 16px #3f464f77,inset 0 2px 3px #ffffff66;animation:sealbeat 1.6s ease-in-out infinite}
+@keyframes sealbeat{0%,100%{transform:scale(1)}50%{transform:scale(1.09)}}
+.gate-small{font-family:'JetBrains Mono',ui-monospace,Menlo,monospace;font-size:11px;letter-spacing:.28em;text-transform:uppercase;color:var(--s5);margin:0 0 8px}
+.gate-names{font-family:'Playfair Display',Georgia,serif;font-weight:700;font-size:clamp(26px,8vw,36px);letter-spacing:.04em;text-transform:uppercase;margin:0;line-height:1.15}
+.gate-names i{font-family:'Marck Script',cursive;font-weight:400;text-transform:none;font-size:.7em;margin:0 .15em}
+.gate-for{font-family:'Marck Script','Playfair Display',cursive;font-size:clamp(22px,6vw,28px);margin:12px 0 20px;color:var(--ink)}
+.gate .btn{display:inline-block}
+.gate-hint{margin:12px 0 0;font-family:'JetBrains Mono',ui-monospace,Menlo,monospace;font-size:11px;color:var(--ink2)}
+html.gate-on,html.gate-on body{overflow:hidden}
+html.gate-on .card{opacity:0}
+.more{position:fixed;left:50%;bottom:16px;z-index:9;transform:translate(-50%,30px);opacity:0;pointer-events:none;transition:.35s;display:flex;align-items:center;gap:8px;
+  padding:9px 16px;border-radius:999px;border:1px solid var(--s4);background:#ffffffee;color:var(--s5);cursor:pointer;
+  font-family:'JetBrains Mono',ui-monospace,Menlo,monospace;font-size:12px;box-shadow:0 6px 20px #3f464f44}
+.more.on{opacity:1;transform:translate(-50%,0);pointer-events:auto}
+.more i{font-style:normal;display:inline-block;animation:nudge 1.2s ease-in-out infinite}
+@keyframes nudge{50%{transform:translateY(4px)}}
+.toast{white-space:pre-line;position:fixed;left:50%;bottom:24px;transform:translate(-50%,40px);opacity:0;z-index:20;max-width:90vw;padding:12px 18px;border-radius:12px;background:#1f242cf2;border:1px solid var(--s3);color:#f1f3f6;
+  font-family:'JetBrains Mono',monospace;font-size:13px;transition:.35s;pointer-events:none;text-align:center}
+.toast.on{opacity:1;transform:translate(-50%,0);pointer-events:auto;cursor:pointer}
+.toast .tx{position:absolute;top:4px;right:4px;width:30px;height:30px;border-radius:50%;border:0;background:#ffffff1f;color:#f1f3f6;font-size:18px;line-height:1;cursor:pointer;padding:0}
+.toast.cl{padding-right:40px}
+#fx{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:10}
+.js .rv{opacity:0;transform:translateY(22px);transition:opacity .9s ease,transform .9s ease}
+.js .rv.in{opacity:1;transform:none}
+@media (max-width:380px){.cd div{min-width:2.8em}}
+@media (prefers-reduced-motion:reduce){
+  *,*:before,*:after{animation-duration:.001s!important;animation-iteration-count:1!important;transition:none!important}
+  .js .rv{opacity:1;transform:none}
+}
+@media print{#fx,.toast,.more{display:none}body{background:#fff}body:before{display:none}}
+</style>
+<!--CURTAIN_HEAD-->
+</head>
+<body>
+<div class="gate" id="gate" role="dialog" aria-modal="true" aria-label="Открыть приглашение">
+  <div class="gate-in">
+    <div class="gate-seal">♥</div>
+    <p class="gate-small">свадебное приглашение</p>
+    <p class="gate-names silver">{{bride}}<i>и</i>{{groom}}</p>
+    <p class="gate-for silver" id="gateFor"></p>
+    <button class="btn" type="button" id="gateBtn">Открыть приглашение&nbsp;♪</button>
+    <p class="gate-hint">с музыкой — <span data-v="включите звук">включи звук</span></p>
+  </div>
+</div>
+<canvas id="fx" aria-hidden="true"></canvas>
+<button class="more" id="more" type="button" aria-label="Прокрутить вниз">Листай вниз <i>↓</i></button>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<symbol id="flourish" viewBox="0 0 100 100"><path d="M4 96V30C4 14 18 4 34 4H96M13 96V34C13 24 24 13 34 13H96M24 44C24 32 36 26 46 31C56 36 52 49 42 48C34 47 35 38 41 39M4 60C14 60 18 52 16 44M60 4C60 14 68 18 76 16M30 96C30 80 40 70 52 70M70 4C70 14 78 24 90 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><circle cx="34" cy="34" r="3" fill="currentColor"/><circle cx="52" cy="70" r="2" fill="currentColor"/><circle cx="90" cy="24" r="2" fill="currentColor"/></symbol>
+<symbol id="divider" viewBox="0 0 260 24"><g fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"><path d="M4 12H70"/><path d="M70 12C78 12 82 3 91 5C98 7 96 16 90 15C86 14 87 9 91 10"/><path d="M190 12H256"/><path d="M190 12C182 12 178 3 169 5C162 7 164 16 170 15C174 14 173 9 169 10"/><path d="M104 12C110 6 118 6 122 12M156 12C150 6 142 6 138 12"/></g><path d="M130 2L139 12L130 22L121 12Z" fill="currentColor"/><circle cx="130" cy="12" r="2.4" fill="#fff"/></symbol>
+<symbol id="scroll" viewBox="0 0 40 30"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M2 26C14 26 26 20 26 11C26 4 18 2 14 7C11 11 16 16 21 13"/><path d="M26 11C32 5 38 7 39 13"/></g></symbol>
+</defs></svg>
+
+<main class="card">
+  <svg class="corner c-bl" viewBox="0 0 100 100" aria-hidden="true"><use href="#flourish" xlink:href="#flourish" xmlns:xlink="http://www.w3.org/1999/xlink"/></svg>
+  <svg class="corner c-br" viewBox="0 0 100 100" aria-hidden="true"><use href="#flourish" xlink:href="#flourish" xmlns:xlink="http://www.w3.org/1999/xlink"/></svg>
+
+  <section class="hero">
+    <svg class="stage" id="stage" viewBox="0 0 300 440" role="img" aria-label="Жених и невеста танцуют вальс в барочном зале">
+      <defs>
+        <linearGradient id="sil" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset=".45" stop-color="#aeb5bc"/><stop offset="1" stop-color="#e9edf1"/></linearGradient>
+        <linearGradient id="gownS" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#e6ebf1"/><stop offset=".25" stop-color="#ffffff"/><stop offset=".5" stop-color="#e9edf2"/><stop offset=".75" stop-color="#ffffff"/><stop offset="1" stop-color="#dde3ea"/></linearGradient>
+        <linearGradient id="suit" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#4c5563"/><stop offset="1" stop-color="#1c2129"/></linearGradient>
+        <linearGradient id="curtain" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#cfd6de"/><stop offset=".2" stop-color="#fff"/><stop offset=".4" stop-color="#d9dfe6"/><stop offset=".65" stop-color="#fff"/><stop offset="1" stop-color="#c3cad3"/></linearGradient>
+        <linearGradient id="col" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#c3cad3"/><stop offset=".5" stop-color="#fff"/><stop offset="1" stop-color="#b9c1cb"/></linearGradient>
+        <radialGradient id="room" cx="50%" cy="55%" r="65%"><stop offset="0" stop-color="#ffffff"/><stop offset=".7" stop-color="#eef0f3"/><stop offset="1" stop-color="#cfd6de"/></radialGradient>
+        <radialGradient id="glow" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#fff" stop-opacity=".95"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient>
+        <pattern id="dam" width="60" height="80" patternUnits="userSpaceOnUse"><g fill="none" stroke="#b7bfc8" stroke-width="1" stroke-linecap="round"><path d="M30 4C22 16 14 20 14 30C14 38 22 40 30 34C38 40 46 38 46 30C46 20 38 16 30 4Z"/><path d="M30 38V76M14 54C20 54 26 50 30 44C34 50 40 54 46 54M18 68C24 64 28 68 30 72C32 68 36 64 42 68"/></g></pattern>
+        <pattern id="chkp" width="20" height="20" patternUnits="userSpaceOnUse" patternTransform="translate(150 400) scale(1 .3) rotate(45)"><rect width="20" height="20" fill="#f3f5f8"/><rect width="10" height="10" fill="#c3cad3"/><rect x="10" y="10" width="10" height="10" fill="#c3cad3"/></pattern>
+        <symbol id="star" viewBox="-5 -5 10 10"><path d="M0-5Q.8-.8 5 0Q.8.8 0 5Q-.8.8-5 0Q-.8-.8 0-5Z" fill="#fff" stroke="#8a929b" stroke-width=".4"/></symbol>
+      </defs>
+
+      <!-- ===== барочный зал ===== -->
+      <path d="M6 162A144 144 0 0 1 294 162V436H6Z" fill="url(#room)" stroke="url(#sil)" stroke-width="4"/>
+      <path d="M24 162A126 126 0 0 1 276 162V436H24Z" fill="url(#dam)" opacity=".85"/>
+      <path d="M24 162A126 126 0 0 1 276 162V436H24Z" fill="url(#glow)" opacity=".7"/>
+      <path d="M24 162A126 126 0 0 1 276 162V436H24Z" fill="none" stroke="#8a929b" stroke-width="1.5"/>
+      <path d="M17 162A133 133 0 0 1 283 162" fill="none" stroke="#aeb5bc" stroke-width="3.2" stroke-dasharray=".1 7" stroke-linecap="round"/>
+      <!-- замковый камень-раковина и завитки -->
+      <g style="color:#8a929b">
+        <path d="M118 34Q150-6 182 34Z" fill="url(#sil)" stroke="#8a929b" stroke-width="1.4"/>
+        <path d="M150 34L128 28M150 34L136 16M150 34L150 8M150 34L164 16M150 34L172 28" stroke="#8a929b" stroke-width=".9" fill="none"/>
+        <path d="M130 34h40l-6 10h-28z" fill="url(#sil)" stroke="#8a929b" stroke-width="1"/>
+        <use href="#scroll" xlink:href="#scroll" x="76" y="20" width="40" height="30" transform="rotate(-12 96 35)"/>
+        <g transform="translate(300 0) scale(-1 1)"><use href="#scroll" xlink:href="#scroll" x="76" y="20" width="40" height="30" transform="rotate(-12 96 35)"/></g>
+        <use href="#scroll" xlink:href="#scroll" x="22" y="78" width="30" height="22" transform="rotate(-38 37 89)"/>
+        <g transform="translate(300 0) scale(-1 1)"><use href="#scroll" xlink:href="#scroll" x="22" y="78" width="30" height="22" transform="rotate(-38 37 89)"/></g>
+      </g>
+      <!-- пилястры -->
+      <g>
+        <rect x="8" y="172" width="22" height="250" fill="url(#col)" stroke="#aeb5bc"/>
+        <path d="M14 176V418M19 176V418M24 176V418" stroke="#c3cad3" stroke-width="1"/>
+        <rect x="4" y="162" width="30" height="12" rx="2" fill="url(#sil)" stroke="#8a929b"/>
+        <circle cx="10" cy="168" r="4" fill="#fff" stroke="#8a929b"/><circle cx="28" cy="168" r="4" fill="#fff" stroke="#8a929b"/>
+        <g transform="translate(300 0) scale(-1 1)"><rect x="8" y="172" width="22" height="250" fill="url(#col)" stroke="#aeb5bc"/><path d="M14 176V418M19 176V418M24 176V418" stroke="#c3cad3" stroke-width="1"/><rect x="4" y="162" width="30" height="12" rx="2" fill="url(#sil)" stroke="#8a929b"/><circle cx="10" cy="168" r="4" fill="#fff" stroke="#8a929b"/><circle cx="28" cy="168" r="4" fill="#fff" stroke="#8a929b"/></g>
+      </g>
+      <!-- шторы с подхватами -->
+      <g>
+        <path d="M30 164C52 168 70 210 66 262C62 310 68 360 46 424H30Z" fill="url(#curtain)" stroke="#aeb5bc" stroke-width="1"/>
+        <path d="M38 180C46 230 44 300 40 420M50 200C58 240 54 310 52 420" stroke="#b9c1cb" stroke-width=".8" fill="none" opacity=".8"/>
+        <path d="M30 262Q50 272 66 258" fill="none" stroke="url(#sil)" stroke-width="3.4" stroke-linecap="round"/>
+        <circle cx="66" cy="262" r="4" fill="#fff" stroke="#8a929b"/><path d="M66 266v16M62 266l-3 14M70 266l3 14" stroke="#8a929b" stroke-width="1.4" stroke-linecap="round"/>
+        <g transform="translate(300 0) scale(-1 1)"><path d="M30 164C52 168 70 210 66 262C62 310 68 360 46 424H30Z" fill="url(#curtain)" stroke="#aeb5bc" stroke-width="1"/><path d="M38 180C46 230 44 300 40 420M50 200C58 240 54 310 52 420" stroke="#b9c1cb" stroke-width=".8" fill="none" opacity=".8"/><path d="M30 262Q50 272 66 258" fill="none" stroke="url(#sil)" stroke-width="3.4" stroke-linecap="round"/><circle cx="66" cy="262" r="4" fill="#fff" stroke="#8a929b"/><path d="M66 266v16M62 266l-3 14M70 266l3 14" stroke="#8a929b" stroke-width="1.4" stroke-linecap="round"/></g>
+      </g>
+      <!-- люстра -->
+      <g transform="translate(75 40) scale(.5)"><g class="chand">
+        <path d="M150 0V26" stroke="#8a929b" stroke-width="3"/>
+        <path d="M150 26q-8 10 0 18q8-8 0-18M70 56Q110 82 150 50Q190 82 230 56M110 66Q130 90 150 70Q170 90 190 66" fill="none" stroke="url(#sil)" stroke-width="3.4" stroke-linecap="round"/>
+        <g fill="#fff" stroke="#8a929b" stroke-width="1"><path d="M70 60l-5 18 5 10 5-10z"/><path d="M110 70l-5 18 5 10 5-10z"/><path d="M150 56l-5 18 5 10 5-10z"/><path d="M190 70l-5 18 5 10 5-10z"/><path d="M230 60l-5 18 5 10 5-10z"/></g>
+        <g fill="#fff" stroke="#8a929b" stroke-width="1"><circle cx="70" cy="50" r="4"/><circle cx="110" cy="58" r="4"/><circle cx="150" cy="40" r="4"/><circle cx="190" cy="58" r="4"/><circle cx="230" cy="50" r="4"/></g>
+      </g></g>
+      <!-- пол и цоколь -->
+      <ellipse cx="150" cy="400" rx="142" ry="28" fill="url(#chkp)" stroke="#aeb5bc" stroke-width="1"/>
+      <ellipse class="floor-glow" cx="150" cy="398" rx="110" ry="16" fill="url(#glow)"/>
+      <rect x="4" y="424" width="292" height="14" rx="2" fill="url(#sil)" stroke="#8a929b"/>
+      <!-- искры -->
+      <g>
+        <use class="tw" href="#star" xlink:href="#star" x="58" y="150" width="12" height="12"/><use class="tw" href="#star" xlink:href="#star" x="232" y="170" width="10" height="10"/>
+        <use class="tw" href="#star" xlink:href="#star" x="80" y="290" width="9" height="9"/><use class="tw" href="#star" xlink:href="#star" x="246" y="300" width="12" height="12"/>
+        <use class="tw" href="#star" xlink:href="#star" x="210" y="112" width="8" height="8"/><use class="tw" href="#star" xlink:href="#star" x="44" y="230" width="8" height="8"/>
+      </g>
+
+      <!-- ===== ПАРА ===== -->
+      <g transform="translate(0 28)"><g class="couple">
+
+        <!-- ЖЕНИХ (Павел) -->
+        <g class="gbody">
+          <path class="legL" d="M92 214L88 296L84 364" fill="none" stroke="#2a303a" stroke-width="15" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M70 364h28l6 8H68z" fill="#0c0e12"/><path d="M76 367h16" stroke="#aeb5bc" stroke-width="1.2"/>
+          <path class="legR" d="M110 214L116 296L124 364" fill="none" stroke="#2a303a" stroke-width="15" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M112 364h28l-2 8h-30z" fill="#0c0e12"/><path d="M118 367h16" stroke="#aeb5bc" stroke-width="1.2"/>
+          <path d="M76 138Q100 126 124 138L128 190Q128 214 124 232L76 232Q72 190 76 138Z" fill="url(#suit)" stroke="#aeb5bc" stroke-width="1"/>
+          <path d="M92 132L100 190L108 132Z" fill="#fff"/>
+          <path d="M88 133L100 186L82 174L78 144Z M112 133L100 186L118 174L122 144Z" fill="url(#sil)" stroke="#8a929b" stroke-width=".6"/>
+          <path d="M100 138l-11-6v12zM100 138l11-6v12z" fill="url(#sil)" stroke="#8a929b" stroke-width=".7"/><circle cx="100" cy="138" r="2.6" fill="#8a929b"/>
+          <g fill="url(#sil)" stroke="#8a929b" stroke-width=".5"><circle cx="100" cy="200" r="2"/><circle cx="100" cy="213" r="2"/></g>
+          <path d="M108 164l9-2-1 7z" fill="#fff"/>
+          <path d="M78 142Q52 166 74 198" fill="none" stroke="#2a303a" stroke-width="13" stroke-linecap="round"/><circle cx="76" cy="199" r="5.6" class="skin"/><circle cx="74" cy="192" r="5.2" fill="#fff"/>
+          <rect x="93" y="116" width="14" height="14" rx="4" class="skin"/><path d="M92 126l8 8 8-8" fill="#fff"/>
+          <circle cx="84" cy="102" r="4.5" class="skin"/><circle cx="116" cy="102" r="4.5" class="skin"/>
+          <ellipse cx="100" cy="100" rx="16" ry="18.500" class="skin"/>
+          <path d="M85 106Q88 126 100 127Q112 126 115 106Q112 119 100 120Q88 119 85 106Z" class="hairG" opacity=".42"/>
+          <ellipse cx="100" cy="121" rx="5.500" ry="3.800" class="hairG2" opacity=".85"/>
+          <path d="M83 98Q78 70 100 64Q122 66 118 96Q114 82 100 82Q88 82 83 98Z" class="hairG"/><g class="quiff"><path d="M84 94Q76 70 96 63Q112 56 125 72Q123 84 117 93Q116 82 106 78Q94 76 88 92Z" class="hairG"/><path d="M92 68Q104 60 118 70" fill="none" stroke="#d2b088" stroke-width="2" stroke-linecap="round"/></g>
+          <path d="M88 97q5-3 9-1M103 96q5-2 9 1" fill="none" stroke="#8c6a48" stroke-width="1.9" stroke-linecap="round"/>
+          <circle cx="93.500" cy="103" r="2.300" class="eyeG"/><circle cx="106.500" cy="103" r="2.300" class="eyeG"/><circle cx="94.200" cy="102.200" r=".8" fill="#fff"/><circle cx="107.200" cy="102.200" r=".8" fill="#fff"/>
+          <path d="M100 105q2.500 5-1 7" fill="none" stroke="#dba98d" stroke-width="1.2" stroke-linecap="round"/>
+          <path d="M93 114q7 5 14 0" fill="none" stroke="#a6574a" stroke-width="1.8" stroke-linecap="round"/>
+          <path d="M122 142Q144 128 146 100Q147 84 150 72" fill="none" stroke="#2a303a" stroke-width="13" stroke-linecap="round"/>
+          <circle cx="149" cy="80" r="6" fill="#fff"/><circle cx="150" cy="68" r="5.800" class="skin"/>
+        </g>
+
+        <!-- ЮБКА (Алёна) -->
+        <g class="skirt">
+          <path d="M168 202C150 252 124 320 106 372Q192 392 278 372C260 320 234 252 216 202Z" fill="url(#gownS)" stroke="url(#sil)" stroke-width="1.4"/>
+          <path d="M180 206L150 380M192 206L190 388M204 206L232 380M172 206L126 372M212 206L258 374" stroke="#c0c8d1" stroke-width="1" fill="none"/>
+          <path d="M186 214L170 380M200 214L214 384" stroke="#fff" stroke-width="4" opacity=".7" fill="none"/>
+          <path d="M106 372Q192 392 278 372" fill="none" stroke="#aeb5bc" stroke-width="1.6"/>
+        </g>
+
+        <!-- ТЕЛО НЕВЕСТЫ -->
+        <g class="hair"><path d="M172 100Q166 68 192 66Q218 68 212 100L222 178Q220 198 206 192L192 152L178 192Q164 198 162 178Z" class="hairB"/></g>
+        <g class="bbody">
+          <rect x="185" y="118" width="14" height="18" rx="4" class="skin"/>
+          <ellipse cx="192" cy="142" rx="30" ry="11" class="skin"/>
+          <path d="M164 150Q172 140 180 146Q192 134 204 146Q212 140 220 150L215 208L169 208Z" fill="#fbf8f2" stroke="url(#sil)" stroke-width="1.2"/>
+          <path d="M184 160V206M200 160V206" stroke="#e3e7ec" stroke-width="1"/>
+          <g fill="#fff" stroke="#aeb5bc" stroke-width=".5"><circle cx="176" cy="154" r="1.700"/><circle cx="184" cy="158" r="1.700"/><circle cx="192" cy="161" r="1.700"/><circle cx="200" cy="158" r="1.700"/><circle cx="208" cy="154" r="1.700"/><circle cx="180" cy="168" r="1.700"/><circle cx="192" cy="172" r="1.700"/><circle cx="204" cy="168" r="1.700"/><circle cx="186" cy="182" r="1.500"/><circle cx="198" cy="182" r="1.500"/><circle cx="176" cy="176" r="1.500"/><circle cx="208" cy="176" r="1.500"/></g>
+          <path d="M192 150l-9-5v10zM192 150l9-5v10z" fill="#fff" stroke="#aeb5bc" stroke-width=".7"/><circle cx="192" cy="150" r="2" fill="#e3e7ec" stroke="#aeb5bc" stroke-width=".5"/>
+          <path d="M169 204h46l-3 8h-40z" fill="url(#sil)" stroke="#8a929b" stroke-width=".5"/>
+          <path d="M174 154Q158 130 152 100Q151 84 150 74" fill="none" class="skin" style="stroke:var(--skin)" stroke-width="9" stroke-linecap="round"/>
+          <path d="M214 158Q238 186 232 238" fill="none" style="stroke:var(--skin)" stroke-width="9" stroke-linecap="round"/><circle cx="232" cy="241" r="5" class="skin"/>
+          <ellipse cx="166" cy="153" rx="12" ry="8" transform="rotate(-24 166 153)" fill="url(#gownS)" stroke="#aeb5bc" stroke-width=".8"/>
+          <ellipse cx="218" cy="153" rx="12" ry="8" transform="rotate(24 218 153)" fill="url(#gownS)" stroke="#aeb5bc" stroke-width=".8"/>
+          <g fill="#fff" stroke="#aeb5bc" stroke-width=".4"><circle cx="160" cy="151" r="1.500"/><circle cx="166" cy="155" r="1.500"/><circle cx="172" cy="150" r="1.500"/><circle cx="212" cy="150" r="1.500"/><circle cx="218" cy="155" r="1.500"/><circle cx="224" cy="151" r="1.500"/></g>
+          <circle cx="150" cy="70" r="5.400" class="skin"/>
+          <ellipse cx="192" cy="110" rx="16" ry="18" class="skin"/>
+          <path d="M175 112Q168 80 192 80Q216 80 209 112Q207 96 197 90Q189 100 176 106Z" class="hairB"/>
+          <path d="M184 90Q192 86 202 92" fill="none" class="hairB2" style="stroke:var(--hairB2)" stroke-width="1.6" stroke-linecap="round"/>
+          <path d="M175 106Q170 142 177 170Q165 170 166 148Q166 122 175 106Z M209 106Q214 142 207 170Q219 170 218 148Q218 122 209 106Z" class="hairB"/>
+          <path d="M172 130Q170 150 174 164M212 130Q214 150 210 164" fill="none" style="stroke:var(--hairB2)" stroke-width="1.4" stroke-linecap="round"/>
+          <path d="M179 104q5-3 9 0M196 104q5-3 9 0" fill="none" stroke="#5a3724" stroke-width="1.700" stroke-linecap="round"/>
+          <ellipse cx="185" cy="111" rx="2.400" ry="2.800" class="eyeB"/><ellipse cx="199" cy="111" rx="2.400" ry="2.800" class="eyeB"/>
+          <circle cx="185.800" cy="110" r=".9" fill="#fff"/><circle cx="199.800" cy="110" r=".9" fill="#fff"/>
+          <path d="M182 108l-2-1.500M202 108l2-1.500" stroke="#5a3724" stroke-width=".9" stroke-linecap="round"/>
+          <path d="M192 113q2 4-1 6" fill="none" stroke="#dba98d" stroke-width="1.100" stroke-linecap="round"/>
+          <path d="M186 122q6 5 12 0q-6 2-12 0Z" fill="#d8667a" stroke="#c25a6a" stroke-width="1.500" stroke-linejoin="round"/>
+          <circle cx="179" cy="118" r="4" fill="#f0a0a8" opacity=".35"/><circle cx="205" cy="118" r="4" fill="#f0a0a8" opacity=".35"/>
+        </g>
+
+        <!-- соединённые руки и сердечки -->
+        <circle cx="150" cy="69" r="9" fill="none" stroke="#fff" stroke-width="1.2" opacity=".9"/>
+        <g fill="#c3cad3" stroke="#8a929b" stroke-width=".6"><path class="heart h1" d="M150 56c-6-6-14 2-6 8l6 5 6-5c8-6 0-14-6-8z"/><path class="heart h2" d="M146 52c-6-6-14 2-6 8l6 5 6-5c8-6 0-14-6-8z" fill="#fff"/><path class="heart h3" d="M154 52c-6-6-14 2-6 8l6 5 6-5c8-6 0-14-6-8z"/></g>
+      </g></g>
+    </svg>
+  </section>
+
+  <div class="rv">
+    <div class="hi silver"><span id="greet">Дорогой</span> <span id="guest">гость</span>,</div>
+    <p class="lead" id="lead">Приглашаем тебя на праздник для друзей в честь нашей свадьбы!</p>
+    <div class="names silver">{{bride}}<i>и</i>{{groom}}</div>
+    <div class="when">{{date}}</div>
+    <p class="lead" style="margin-top:6px">{{place}}</p>
+    <svg class="dv" viewBox="0 0 260 24" aria-hidden="true"><use href="#divider" xlink:href="#divider" xmlns:xlink="http://www.w3.org/1999/xlink"/></svg>
+  </div>
+
+  <section class="rv" aria-label="Обратный отсчёт">
+    <h2>До праздника</h2>
+    <figure class="win mono" style="margin:0">
+      <div class="bar"><b></b><b></b><b></b><span>bash — countdown</span></div>
+      <pre><span class="pr">$</span> ./countdown --until "<span class="s">6 марта 2027, ~17:00</span>"
+<div class="cd" id="cd" data-target="{{date_iso}}"><div><b id="d">--</b><span>дней</span></div><em>:</em><div><b id="h">--</b><span>часов</span></div><em>:</em><div><b id="m">--</b><span>минут</span></div><em>:</em><div><b id="s">--</b><span>секунд</span></div></div><span class="pr">$</span> <span id="cdmsg" class="c"># ждём <span data-v="вас">тебя</span></span> <span class="cur"></span></pre>
+    </figure>
+  </section>
+
+  <svg class="dv rv" viewBox="0 0 260 24" aria-hidden="true"><use href="#divider" xlink:href="#divider" xmlns:xlink="http://www.w3.org/1999/xlink"/></svg>
+
+  <section class="rv" aria-label="Программа">
+    <h2>Программа</h2>
+    <ul class="tl">
+      <li><time>06.03.2027</time><b>Сбор гостей · 17:00–18:00</b>
+        <p>Встречаемся, обнимаемся, знакомимся и настраиваемся на праздник.</p></li>
+      <li><time>06.03.2027</time><b>Торжественный банкет · 18:00–22:00</b>
+        <p>Праздничный ужин, тосты, музыка и танцы.</p></li>
+      <li><time>06.03.2027</time><b>Вечер без регламента · после 22:00</b>
+        <p>Официальная часть закончилась — дальше всё по настроению: танцуем, болтаем и празднуем в своём темпе&nbsp;🎉</p></li>
+      <li><time>07.03.2027</time><b>Свободный день</b>
+        <p>У нас доступен ещё один целый день. Никакой официальной программы — только отдых. Бани, купель, бассейн и любые другие развлечения на территории — <span data-v="выбирайте, что по душе.">выбирай, что по душе.</span></p></li>
+      <li><time>08.03.2027</time><b>Выезд · 11:00</b>
+        <p>8 марта в 11:00 прощаемся с коттеджем и разъезжаемся. Спасибо, что провели эти дни с нами&nbsp;❤</p></li>
+    </ul>
+  </section>
+
+  <svg class="dv rv" viewBox="0 0 260 24" aria-hidden="true"><use href="#divider" xlink:href="#divider" xmlns:xlink="http://www.w3.org/1999/xlink"/></svg>
+
+  <section class="rv" aria-label="Место проведения">
+    <h2>Где всё будет</h2>
+    <div class="maps top">
+      <button class="btn ghost" type="button" id="copy" data-text="{{lat}}, {{lng}}"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M5 15V6.5A2.5 2.5 0 0 1 7.5 4H15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>Копировать координаты</button>
+    </div>
+    <figure class="win vwin">
+      <div class="bar"><b></b><b></b><b></b><span>venue — zsh</span></div>
+      <div class="vt">
+        <div class="vc">$ whereis party</div>
+        <div class="vbig">{{place}}</div>
+        <div class="vc">$ pwd</div>
+        <address class="vaddr2">{{address}}</address>
+        <div class="vc">$ ls -l ./дорога</div>
+        <div class="vout"><span class="vperm">drwxr-xr-x</span> 🚗 От МКАД — около 5 км, примерно 7 минут на машине</div>
+        <div class="vout"><span class="vperm">drwxr-xr-x</span> 🅿️ Есть парковка на 5–6 авто</div>
+        <div class="vc">$ <span class="cur"></span></div>
+      </div>
+    </figure>
+    <div class="maps">
+      <a class="btn ghost" id="gmaps" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&amp;query={{lat}},{{lng}}"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path fill="#34A853" d="M12 2a7 7 0 0 0-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 0 0-7-7z"/><path fill="#FBBC04" d="M5 9a7 7 0 0 1 2.1-5L12 9z"/><path fill="#EA4335" d="M12 2a7 7 0 0 1 7 7h-7z" opacity=".0"/><path fill="#4285F4" d="M19 9a7 7 0 0 0-7-7v7z"/><path fill="#EA4335" d="M7.1 4A7 7 0 0 1 12 2v7z"/><circle cx="12" cy="9" r="2.8" fill="#fff"/></svg>Google Maps</a>
+      <a class="btn ghost" id="ymaps" target="_blank" rel="noopener" href="https://yandex.by/maps/?ll=27.610980%2C54.001023&amp;mode=poi&amp;poi%5Bpoint%5D=27.610698%2C54.001052&amp;poi%5Buri%5D=ymapsbm1%3A%2F%2Forg%3Foid%3D202560351112&amp;pt=27.610980%2C54.001023&amp;z=16"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path fill="#FC3F1D" d="M12 1.5a7.8 7.8 0 0 0-7.8 7.8c0 5.4 7.8 13.2 7.8 13.2s7.8-7.8 7.8-13.2A7.8 7.8 0 0 0 12 1.5z"/><circle cx="12" cy="9.3" r="3" fill="#fff"/></svg>Открыть на Яндекс.Картах</a>
+    </div>
+  </section>
+
+  <svg class="dv rv" viewBox="0 0 260 24" aria-hidden="true"><use href="#divider" xlink:href="#divider" xmlns:xlink="http://www.w3.org/1999/xlink"/></svg>
+
+  <section class="rv" aria-label="Дресс-код">
+    <h2>Дресс-код</h2>
+    <div class="dress">
+      <div class="dpart">
+        <div class="dlabel">Торжественная часть · 6 марта</div>
+        <p>Для банкета приветствуется красивый, торжественный наряд: платья, костюмы, бабочки и праздничные причёски&nbsp;✨</p>
+      </div>
+      <div class="dpart">
+        <div class="dlabel">После банкета и на следующий день</div>
+        <p>Для остального времени подойдёт обычная комфортная домашняя одежда: можно переодеться и расслабиться 🧦</p>
+      </div>
+    </div>
+  </section>
+
+  <svg class="dv rv" viewBox="0 0 260 24" aria-hidden="true"><use href="#divider" xlink:href="#divider" xmlns:xlink="http://www.w3.org/1999/xlink"/></svg>
+
+  <section class="rv" aria-label="Что взять с собой">
+    <h2>Что взять с собой</h2>
+    <ul class="chk" id="chk">
+      <li><label><input type="checkbox"><span>Сменная обувь <em data-v="возьмите свои тапочки">возьми свои тапочки</em></span></label></li>
+      <li><label><input type="checkbox"><span>Сменная одежда <em>для расслабленного вечера и отдыха 7–8 марта</em></span></label></li>
+      <li><label><input type="checkbox"><span>Банные принадлежности <em>зубная щётка и паста, шампунь, гель для душа, расчёска — всё, чтобы чувствовать себя как дома</em></span></label></li>
+      <li><label><input type="checkbox"><span>Купальник / плавки <em>бассейн, баня и купель ждут — <span data-v="не упустите шанс">не упусти шанс</span>&nbsp;<i class="emo">🏊</i></em></span></label></li>
+      <li><label><input type="checkbox"><span>Полотенца <em>для душа, бани, бассейна и купели&nbsp;<i class="emo">🧖</i></em></span></label></li>
+      <li><label><input type="checkbox"><span>Зарядка и powerbank <em>развлечений и фотографий будет столько, что телефоны могут не справиться&nbsp;<i class="emo">📸</i></em></span></label></li>
+      <li><label><input type="checkbox"><span>Хорошее настроение <em>остальное у нас уже есть&nbsp;<i class="emo">💃🕺</i></em></span></label></li>
+    </ul>
+    <p class="small">Галочки сохраняются на <span data-v="вашем">твоём</span> устройстве.</p>
+    <div class="note">
+      <p data-v="Без вас этот день был бы неполным!">{{note}}</p>
+      <p class="note2">Этот праздник мы устроили для самых близких: тех, кто был рядом в разные годы и стал частью нашей истории. Нам хочется не просто отметить свадьбу, а провести время вместе — за столом, на танцполе, в бассейне и за долгими разговорами. <span data-v="Каждый из вас — часть того, что нас сделало нами, поэтому без вас этот день не будет таким тёплым, радостным и настоящим&nbsp;🤍">Ты — часть того, что нас сделало нами, поэтому без тебя этот день не будет таким тёплым, радостным и настоящим&nbsp;🤍</span></p>
+    </div>
+  </section>
+
+  <svg class="dv rv" viewBox="0 0 260 24" aria-hidden="true"><use href="#divider" xlink:href="#divider" xmlns:xlink="http://www.w3.org/1999/xlink"/></svg>
+
+  <section class="rv" aria-label="Ответ на приглашение">
+    <h2><span data-v="Ваш ответ">Твой ответ</span></h2>
+    <p style="margin:0 0 14px" data-v="Дайте нам знать, пожалуйста, как только определитесь с планами">Дай нам знать, пожалуйста, как только определишься с планами</p>
+    <p class="small" style="margin:0 0 12px">Просим ответить до <b>{{reg_date}}</b></p>
+    <div class="rsvp">
+      <a class="btn" id="yes" href="https://t.me/{{telegram}}" target="_blank" rel="noopener"><span class="cmd">git push --yes ♥</span><span class="big">Да, смогу</span></a>
+      <a class="btn ghost" id="no" href="https://t.me/{{telegram}}"><span class="cmd">git stash</span><span class="big">Нет, не смогу</span></a>
+    </div>
+    <p class="small"><span data-v="Вопросы? Напишите нам в личные сообщения">Вопросы? Напиши нам в личные сообщения</span>: <a class="contact" href="https://t.me/{{telegram}}" target="_blank" rel="noopener">@{{telegram}}</a><br>Общий чат гостей: <a class="contact" href="{{chat_url}}" target="_blank" rel="noopener">вступить в группу в Telegram</a></p>
+  </section>
+
+  <div class="cats rv">
+    <button class="cat" type="button" id="cats" aria-label="Чиса и Фикс — нажмите, чтобы погладить"><img src="{{cats_img}}" alt="Кошечка Чиса и кот Фикс на мягкой лежанке с игрушечной ракетой" width="300" height="398" loading="lazy"></button>
+    <p>Чиса и Фикс — хозяева дома.</p>
+    <button class="pet" type="button" id="pet"><span data-v="Нажмите на фото, чтобы погладить">Нажми на фото, чтобы погладить</span>&nbsp;🐾</button>
+  </div>
+
+  <p class="foot rv">Собрано с <a class="lv" href="love/" title="404" aria-label="секретная страница">♥</a> командой: {{bride}} (frontend), {{groom}} (backend), Чиса и Фикс (QA) · 0 errors, 0 warnings<br>psst… <span data-v="попробуйте">попробуй</span> <span class="kkeys">↑ ↑ ↓ ↓ ← → ← → B A</span></p>
+  <div class="kpad" id="kpad" aria-label="Секретный код">
+    <div class="kr"><button type="button" data-k="38" aria-label="Вверх">↑</button></div>
+    <div class="kr"><button type="button" data-k="37" aria-label="Влево">←</button><button type="button" data-k="40" aria-label="Вниз">↓</button><button type="button" data-k="39" aria-label="Вправо">→</button></div>
+    <div class="kr"><button type="button" data-k="66">B</button><button type="button" data-k="65">A</button></div>
+    <small>↑ ↑ ↓ ↓ ← → ← → B A</small>
+  </div>
+</main>
+
+<script>/*AUDIO_JS*/</script>
+<script>
+(function () {
+  'use strict';
+  var snd = function (n, a) { try { if (window.SFX) SFX.play(n, a); } catch (e) {} };
+  if (window.SFX) SFX.song('invite');
+  var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var $ = function (id) { return document.getElementById(id); };
+
+  /* --- имя гостя из адреса: ?name=Маша  или  ?name=Иван%20и%20Мария --- */
+  var guest = '', plural = false;
+  try {
+    var qm = /[?&]name=([^&#]*)/.exec(window.location.search);
+    var qv = qm ? decodeURIComponent(qm[1].replace(/\+/g, ' ')).replace(/^\s+|\s+$/g, '').slice(0, 80) : '';
+    if (qv) {
+      guest = qv;
+      plural = /\s(и|&)\s|,|\+/i.test(qv);
+      $('guest').textContent = guest;
+      if (plural) $('greet').textContent = 'Дорогие';
+      document.title = guest + ', приглашение на свадьбу — {{bride}} & {{groom}}';
+    }
+  } catch (e) {}
+
+  /* --- обращение по роду: ?g=f (Дорогая), ?g=m (Дорогой), ?g=p (Дорогие) --- */
+  try {
+    var gm = /[?&]g=([^&#]*)/.exec(window.location.search);
+    var gv = gm ? decodeURIComponent(gm[1].replace(/\+/g, ' ')).toLowerCase().replace(/^\s+|\s+$/g, '') : '';
+    var forms = null;
+    if (/^(f|w|female|woman|ж|жен|женский)$/.test(gv)) { forms = 'Дорогая'; plural = false; }
+    else if (/^(m|male|man|м|муж|мужской)$/.test(gv)) { forms = 'Дорогой'; plural = false; }
+    else if (/^(p|pl|plural|мн|все)$/.test(gv)) { forms = 'Дорогие'; plural = true; }
+    if (forms) $('greet').textContent = forms;
+  } catch (e) {}
+
+  /* --- по умолчанию обращаемся на «ты»; для нескольких гостей (?g=p) — на «вы» --- */
+  if (plural) {
+    $('lead').textContent = $('lead').textContent.replace('тебя', 'вас');
+    var vs = document.querySelectorAll('[data-v]');
+    for (var i = 0; i < vs.length; i++) vs[i].textContent = vs[i].getAttribute('data-v');
+  }
+
+  /* --- привет тем, кто открыл DevTools --- */
+  try {
+    console.log('%c♥ {{bride}} & {{groom}} ♥', 'font:700 22px Georgia;color:#8a929b');
+    console.log('%cПривет, разработчик! Открытка собрана без библиотек: SVG + CSS + немного JS.\nПопробуй Konami-код ↑ ↑ ↓ ↓ ← → ← → B A', 'font:13px monospace;color:#6b737c');
+  } catch (e) {}
+
+  /* --- подсказка «листай вниз» на первом экране --- */
+  (function () {
+    var more = $('more');
+    function upd() { more.className = 'more' + (window.pageYOffset < 80 && document.documentElement.scrollHeight - window.innerHeight > 120 ? ' on' : ''); }
+    more.onclick = function () { snd('move'); window.scrollBy({ top: Math.round(window.innerHeight * 0.8), behavior: reduce ? 'auto' : 'smooth' }); };
+    window.addEventListener('scroll', upd, { passive: true }); window.addEventListener('resize', upd);
+    setTimeout(upd, 600);
+  })();
+
+  /* --- toast --- */
+  var tt, toastEl = $('toast');
+  function toast(msg, ms, quiet) {
+    if (!quiet) snd('toast');
+    toastEl.textContent = msg; toastEl.className = 'toast on';
+    if (ms > 5000) {   /* длинное уведомление можно закрыть: тап по нему, ×, Esc */
+      toastEl.className += ' cl';
+      var x = document.createElement('button'); x.type = 'button'; x.className = 'tx'; x.textContent = '×'; x.setAttribute('aria-label', 'Закрыть'); toastEl.appendChild(x);
+    }
+    clearTimeout(tt); tt = setTimeout(hideToast, ms || 3800);
+  }
+  function hideToast() { clearTimeout(tt); toastEl.className = 'toast'; }
+  toastEl.addEventListener('click', hideToast);
+  document.addEventListener('keydown', function (e) { if (e.keyCode === 27) hideToast(); });
+
+  /* --- обратный отсчёт --- */
+  var cd = $('cd'), target = new Date(cd.getAttribute('data-target')).getTime();
+  function pad(n) { return n < 10 ? '0' + n : '' + n; }
+  function tick() {
+    if (isNaN(target)) { $('cdmsg').textContent = '# дата уточняется'; return; }
+    var diff = target - Date.now();
+    if (diff <= 0) { $('d').textContent = $('h').textContent = $('m').textContent = $('s').textContent = '00'; $('cdmsg').textContent = '# deployed to production 🎉'; return; }
+    var s = Math.floor(diff / 1000);
+    $('d').textContent = Math.floor(s / 86400);
+    $('h').textContent = pad(Math.floor(s % 86400 / 3600));
+    $('m').textContent = pad(Math.floor(s % 3600 / 60));
+    $('s').textContent = pad(s % 60);
+    setTimeout(tick, 1000);
+  }
+  tick();
+
+  /* --- RSVP через Telegram --- */
+  function link(id, text) {
+    var a = $(id);
+    a.href = 'https://t.me/{{telegram}}?text=' + encodeURIComponent(text);
+    a.target = '_blank'; a.rel = 'noopener';
+  }
+  link('yes', 'Привет! ' + (guest ? 'Это ' + guest + '. ' : '') + (plural ? 'Мы с радостью придём' : 'Я с радостью приду') + ' на праздник {{date}}! ❤');
+  link('no', 'Привет! ' + (guest ? 'Это ' + guest + '. ' : '') + 'К сожалению, ' + (plural ? 'не сможем прийти' : 'не смогу прийти') + ' на праздник {{date}}, но поздравляем вас! ❤');
+
+  /* --- Яндекс Карты: на телефоне пробуем открыть приложение, иначе сайт --- */
+  var ym = $('ymaps');
+  ym.addEventListener('click', function (e) {
+    if (!/Android|iPhone|iPad|iPod/i.test(navigator.userAgent)) return;
+    e.preventDefault();
+    var web = ym.href, t = Date.now();
+    window.location.href = 'yandexmaps://maps.yandex.ru/?pt={{lng}},{{lat}}&z=16&l=map';
+    setTimeout(function () { if (!document.hidden && Date.now() - t < 2500) window.location.href = web; }, 1200);
+  });
+
+  /* --- копирование координат --- */
+  var cp = $('copy');
+  cp.addEventListener('click', function () {
+    snd('tick');
+    var t = cp.getAttribute('data-text');
+    var done = function () { toast('📍 Координаты скопированы: ' + t); };
+    if (navigator.clipboard && navigator.clipboard.writeText) { navigator.clipboard.writeText(t).then(done, done); return; }
+    var ta = document.createElement('textarea'); ta.value = t; document.body.appendChild(ta); ta.select();
+    try { document.execCommand('copy'); } catch (e) {} document.body.removeChild(ta); done();
+  });
+
+  /* --- чек-лист: галочки помним в localStorage --- */
+  var boxes = document.querySelectorAll('#chk input'), KEY = 'wedding-checklist';
+  var saved = []; try { saved = JSON.parse(localStorage.getItem(KEY) || '[]'); } catch (e) {}
+  for (var bi = 0; bi < boxes.length; bi++) (function (i) {
+    boxes[i].checked = saved.indexOf(i) > -1;
+    boxes[i].addEventListener('change', function () {
+      var on = []; for (var z = 0; z < boxes.length; z++) if (boxes[z].checked) on.push(z);
+      try { localStorage.setItem(KEY, JSON.stringify(on)); } catch (e) {}
+      snd(boxes[i].checked ? 'select' : 'remove', boxes[i].checked ? on.length : 0);
+      if (on.length === boxes.length) { snd('win'); toast('🎒 Всё собрано! До встречи в «Омолоне»'); window.burst(window.innerWidth / 2, window.innerHeight / 2, 40, true); }
+    });
+  })(bi);
+
+  /* --- появление блоков при прокрутке --- */
+  var rv = document.querySelectorAll('.rv');
+  if ('IntersectionObserver' in window) {
+    var io = new IntersectionObserver(function (es) {
+      es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
+    }, { threshold: .12 });
+    for (var i = 0; i < rv.length; i++) io.observe(rv[i]);
+  } else { for (var j = 0; j < rv.length; j++) rv[j].classList.add('in'); }
+
+  /* --- canvas: золотые искры и сердца --- */
+  var cv = $('fx'), ctx = cv.getContext && cv.getContext('2d');
+  if (ctx) {
+    var W, H, dpr, ps = [], raf;
+    var resize = function () {
+      dpr = Math.min(window.devicePixelRatio || 1, 2);
+      W = window.innerWidth; H = window.innerHeight;
+      cv.width = W * dpr; cv.height = H * dpr; ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    };
+    resize(); window.addEventListener('resize', resize);
+    var spark = function () {
+      return { x: Math.random() * W, y: H + 10, vx: (Math.random() - .5) * .3, vy: -(.2 + Math.random() * .6), r: .8 + Math.random() * 2, life: 1, heart: false, amb: true };
+    };
+    var n0 = 0; /* фоновые искры отключены: фон — чистое барокко */
+    for (var k = 0; k < n0; k++) { var p = spark(); p.y = Math.random() * H; ps.push(p); }
+    window.burst = function (x, y, n, hearts) {
+      if (reduce) return;
+      for (var q = 0; q < n; q++) {
+        var a = Math.random() * 6.283, v = 1.5 + Math.random() * 4;
+        ps.push({ x: x, y: y, vx: Math.cos(a) * v, vy: Math.sin(a) * v - 2, r: hearts ? 8 + Math.random() * 10 : 1.5 + Math.random() * 2, life: 1, heart: !!hearts, g: .08 });
+      }
+    };
+    var frame = function () {
+      ctx.clearRect(0, 0, W, H);
+      for (var i = ps.length - 1; i >= 0; i--) {
+        var p = ps[i];
+        p.x += p.vx; p.y += p.vy; if (p.g) p.vy += p.g;
+        if (p.amb) { if (p.y < -10) { ps[i] = spark(); continue; } p.vx += Math.sin(p.y / 40) * .004; }
+        else { p.life -= .012; if (p.life <= 0) { ps.splice(i, 1); continue; } }
+        ctx.globalAlpha = p.amb ? .45 + .35 * Math.sin(p.y / 20) : p.life;
+        if (p.heart) { ctx.fillStyle = '#98a3b0'; ctx.font = p.r + 'px serif'; ctx.fillText('♥', p.x, p.y); }
+        else { ctx.fillStyle = '#aab4c0'; ctx.beginPath(); ctx.arc(p.x, p.y, p.r, 0, 6.283); ctx.fill(); }
+      }
+      ctx.globalAlpha = 1;
+      raf = window.requestAnimationFrame(frame);
+    };
+    frame();
+    document.addEventListener('visibilitychange', function () {
+      if (document.hidden) window.cancelAnimationFrame(raf); else frame();
+    });
+  } else { window.burst = function () {}; }
+
+  /* --- клик по паре --- */
+  var clicks = 0;
+  $('stage').addEventListener('click', function (e) {
+    window.burst(e.clientX, e.clientY, 14, true); snd('pop');
+    if (++clicks === 7) toast(plural ? '💃🕺 7 кликов: вы явно любите танцы. Ждём вас на паркете!' : '💃🕺 7 кликов: ты явно любишь танцы. Ждём тебя на паркете!');
+  });
+
+
+  /* --- секретная страница: сердечко активно, только если имя гостя есть в списке билетов --- */
+  var lvOn = false;
+  (function () {
+    var TICKETS = __TICKETS__;
+    var norm = function (x) { return String(x || '').toLowerCase().replace(/ё/g, 'е').replace(/\s+/g, ' ').replace(/^\s+|\s+$/g, ''); };
+    var hh = function (s) { s = 'wedding-2027|' + s; var a = 0x811c9dc5, b = 0x9747b28c; for (var k = 0; k < s.length; k++) { var c = s.charCodeAt(k); a ^= c; a = Math.imul(a, 16777619) >>> 0; b ^= c; b = Math.imul(b, 0x85ebca6b) >>> 0; b ^= b >>> 13; } return ('00000000' + a.toString(16)).slice(-8) + ('00000000' + (b >>> 0).toString(16)).slice(-8); };
+    var disp = function (t, g) { return t.first ? String(g).replace(/\s.*$/, '') : (t.display || ''); };
+    for (var i = 0; i < TICKETS.length; i++) if (guest && TICKETS[i].h === hh(norm(guest))) {
+      lvOn = true;
+      var dn = disp(TICKETS[i], guest);
+      if (dn) {
+        $('guest').textContent = dn;
+        document.title = dn + ', приглашение на свадьбу — {{bride}} & {{groom}}';
+      }
+      if (!forms && !plural && TICKETS[i].gender) $('greet').textContent = TICKETS[i].gender === 'f' ? 'Дорогая' : 'Дорогой';
+    }
+    var hearts = document.querySelectorAll('.lv');
+    for (var h = 0; h < hearts.length; h++) {
+      var a = hearts[h];
+      if (lvOn) { a.href = '?name=' + encodeURIComponent(guest) + '&view=love'; a.onclick = function (e) { e.preventDefault(); openLove(true); }; }
+      else { a.removeAttribute('href'); a.removeAttribute('title'); a.setAttribute('aria-disabled', 'true'); a.className += ' off'; }
+    }
+    if (lvOn) { try { localStorage.setItem('loveName', guest); } catch (e) {} }
+
+    /* --- секретная страница открывается поверх приглашения; адрес (путь) не меняется, только ?view=love --- */
+    var loveFrame = null, loveStyle = '';
+    function setView(on) {
+      var q = window.location.search.replace(/([?&])view=[^&#]*&?/g, '$1').replace(/[?&]$/, '');
+      if (on) q += (q.indexOf('?') < 0 ? '?' : '&') + 'view=love';
+      return window.location.pathname + q + window.location.hash;
+    }
+    function openLove(push) {
+      if (loveFrame || !lvOn) return;
+      loveFrame = document.createElement('iframe');
+      loveFrame.src = 'love/index.html?name=' + encodeURIComponent(guest);
+      loveFrame.title = 'секретная страница';
+      loveFrame.style.cssText = 'position:fixed;left:0;top:0;width:100%;height:100%;border:0;z-index:2147483000;background:#d9dde3';
+      try { if (window.SFX && SFX.hold) SFX.hold(); } catch (e) {}
+      loveStyle = document.body.style.overflow; document.body.style.overflow = 'hidden';
+      document.body.appendChild(loveFrame);
+      try { history[push ? 'pushState' : 'replaceState']({ love: 1 }, '', setView(true)); } catch (e) {}
+    }
+    function closeLove() {
+      if (!loveFrame) return;
+      loveFrame.parentNode.removeChild(loveFrame); loveFrame = null;
+      document.body.style.overflow = loveStyle;
+      try { if (window.SFX && SFX.release) SFX.release(); } catch (e) {}
+    }
+    window.openLove = openLove;
+    window.addEventListener('popstate', function () { if (/[?&]view=love/.test(window.location.search)) openLove(false); else closeLove(); });
+    window.addEventListener('message', function (e) {
+      if (e.origin !== window.location.origin || e.data !== 'love-close') return;
+      if (history.state && history.state.love) history.back();
+      else { try { history.replaceState(null, '', setView(false)); } catch (x) {} closeLove(); }
+    });
+    if (/[?&]view=love/.test(window.location.search)) {
+      if (lvOn) openLove(false); else { try { history.replaceState(null, '', setView(false)); } catch (x) {} }
+    }
+  })();
+
+  /* --- коты: Чиса и Фикс --- */
+  var catLines = [
+    'Чиса: мяу.exe не отвечает 😾', 'Фикс: баг найден — миска пуста 🐟',
+    'Чиса: запрос на поглаживание отправлен 🐾', 'Фикс: git blame → не я 😼',
+    'Чиса: Error 418 — я не чайник, я кошка', 'Фикс: fix: добавил шерсть во все файлы',
+    'Чиса: тут слишком много людей, ухожу в sleep mode 💤', 'Фикс: пришёл чинить баги, добавил новые 🐾'
+  ], catN = 0;
+  function petCats() {
+    var r = $('cats').getBoundingClientRect();
+    window.burst(r.left + r.width / 2, r.top + r.height / 2, 14, true);
+    snd('meow', .85 + Math.random() * .5);
+    toast(catLines[catN++ % catLines.length], 0, true);
+    if (lvOn && catN === 2 && !document.querySelector('.lv.pulse')) {
+      var hs = document.querySelectorAll('.lv'); for (var q = 0; q < hs.length; q++) hs[q].classList.add('pulse');
+      setTimeout(function () { toast(plural ? '🐾 Чиса и Фикс показали секретный ход.\nЗагляните туда, где бьётся ♥' : '🐾 Чиса и Фикс показали секретный ход.\nЗагляни туда, где бьётся ♥', 5200); }, 2800);
+    }
+  }
+  $('cats').addEventListener('click', petCats);
+  $('pet').addEventListener('click', petCats);
+
+  /* --- экран-приветствие: клик открывает приглашение и сразу запускает музыку (браузеры не разрешают играть без касания) --- */
+  (function () {
+    var gate = $('gate'), root = document.documentElement;
+    /*DECL-START*/
+    /* Склонение имени в дательный падеж («Дорогому Паше», «Дорогой Анастасии», «Дорогим Диме и Кате»). Правила покрывают обычные русские имена. */
+    var MALE_A = { 'паша': 1, 'леша': 1, 'дима': 1, 'миша': 1, 'гоша': 1, 'никита': 1, 'илья': 1, 'саша': 1, 'женя': 1, 'коля': 1, 'вася': 1, 'петя': 1, 'ваня': 1, 'костя': 1, 'толя': 1, 'юра': 1, 'слава': 1, 'гриша': 1, 'федя': 1, 'сережа': 1, 'данила': 1, 'лёша': 1, 'серёжа': 1 };
+    var EXC = { 'павел': 'Павлу', 'лев': 'Льву', 'пётр': 'Петру', 'петр': 'Петру', 'любовь': 'Любови' };
+    function guessFem(n) { var k = n.toLowerCase().replace(/ё/g, 'е'); return /[ая]$/.test(k) && !MALE_A[k]; }
+    function datOne(n, fem) {
+      var k = n.toLowerCase(); if (EXC[k]) return EXC[k];
+      var l = k.slice(-1), l2 = k.slice(-2), pre = n.slice(0, -1);
+      if (fem) { if (l2 === 'ия') return pre + 'и'; if (l === 'я' || l === 'а') return pre + 'е'; if (l === 'ь') return pre + 'и'; return n; }
+      if (l2 === 'ий') return pre + 'ю';
+      if (l === 'й' || l === 'ь') return pre + 'ю';
+      if (l === 'я' || l === 'а') return pre + 'е';
+      if (/[бвгджзклмнпрстфхцчшщ]/.test(l)) return n + 'у';
+      return n;
+    }
+    function datName(name, fem) {
+      return name.split(/(\s+(?:и|&)\s+|\s*[,+]\s*|\s+)/).map(function (t, i) { return i % 2 ? t : (t ? datOne(t, fem === null ? guessFem(t) : fem) : t); }).join('');
+    }
+    /*DECL-END*/
+    var who = $('guest').textContent, g = $('greet').textContent, hasName = !!guest, ph;
+    var fem = g === 'Дорогая';
+    if (hasName && !plural && !forms && !lvOn && guessFem(who)) { fem = true; $('greet').textContent = g = 'Дорогая'; }   /* имя не из таблицы и без g=: пол по окончанию */
+    if (!hasName) ph = 'Дорогому гостю.';
+    else if (plural) ph = 'Дорогим ' + datName(who, null) + '.';
+    else ph = (fem ? 'Дорогой ' : 'Дорогому ') + datName(who, fem) + '.';
+    $('gateFor').textContent = ph;   /* «Дорогому Паше.» / «Дорогой Анастасии.» / «Дорогим Диме и Кате.»; без имени — «Дорогому гостю.» */
+    var opened = false;
+    function reveal() {      /* убираем заставку и показываем приглашение */
+      gate.className = 'gate off'; root.classList.remove('gate-on'); window.scrollTo(0, 0);
+      setTimeout(function () { gate.style.display = 'none'; }, 800);
+    }
+    function closeGate(animated) {
+      if (opened) return; opened = true;
+      if (animated === true && window.CV) { CV.close(function () { reveal(); CV.open(); }); }   /* створки смыкаются → меняем экран → размыкаются */
+      else reveal();
+    }
+    /* пришли по внутренней ссылке (вернулись из игры): страница уже открыта «за занавесом», заставка не нужна. При обычном входе и обновлении она показывается всегда. */
+    if (root.classList.contains('cv-closed')) { gate.style.display = 'none'; return; }
+    root.classList.add('gate-on');
+    $('gateBtn').addEventListener('click', function () { closeGate(true); });
+    /* музыка уже играет (браузер разрешил автозапуск) — экран не нужен */
+    var n = 0, iv = setInterval(function () {
+      n++;
+      if (window.SFX && SFX.isOn()) { clearInterval(iv); closeGate(); }
+      else if (n > 12) clearInterval(iv);
+    }, 150);
+  })();
+
+  /* --- Konami code --- */
+  var seq = [38,38,40,40,37,39,37,39,66,65], pos = 0;
+  document.addEventListener('keydown', function (e) { feed(e.keyCode); });
+  var kp = document.getElementById('kpad');
+  if (kp) kp.addEventListener('click', function (e) {
+    var b = e.target.closest ? e.target.closest('button[data-k]') : null;
+    if (!b) return;
+    snd('tick'); feed(+b.getAttribute('data-k'));
+  });
+  function feed(code) {
+    pos = (code === seq[pos]) ? pos + 1 : (code === seq[0] ? 1 : 0);
+    if (pos === seq.length) {
+      pos = 0; snd('final');
+      toast(plural ? '🏆 Achievement unlocked: Konami Code — вы настоящие гики, ждём на свадьбе!\n🔑 Секретное кодовое слово: «Котомерж». Произнесите его при входе — и получите секретный приз 🎁' : '🏆 Achievement unlocked: Konami Code — ты настоящий гик, ждём на свадьбе!\n🔑 Секретное кодовое слово: «Котомерж». Произнеси его при входе — и получи секретный приз 🎁', 12000);
+      for (var t = 0; t < 6; t++) (function (t) { setTimeout(function () { window.burst(Math.random() * window.innerWidth, window.innerHeight * (.2 + Math.random() * .4), 40, true); }, t * 250); })(t);
+    }
+  }
+})();
+</script>
+</body>
+</html>

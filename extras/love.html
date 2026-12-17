@@ -1,0 +1,503 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#d9dde3">
+<meta name="robots" content="noindex">
+<title>LOVE.EXE — 404</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,700;1,500&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+<!--ROOT_VARS-->
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;min-height:100vh;padding:clamp(14px,4vw,40px) clamp(10px,3vw,24px) 40px;display:flex;justify-content:center;
+  font-family:'JetBrains Mono',ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;color:var(--ink);
+  background:radial-gradient(ellipse at 50% 30%,#fff 0,#e9ecf0 55%,#aeb5bc 100%) fixed}
+.wrap{width:100%;max-width:460px;text-align:center}
+.win{border:1px solid var(--s4);border-radius:10px;background:var(--graph);box-shadow:0 0 0 3px #fff,0 0 0 4px var(--s4),0 14px 34px #3f464f55;overflow:hidden;text-align:left;margin:0}
+.win .bar{display:flex;gap:6px;align-items:center;padding:8px 12px;background:linear-gradient(#e9ecf0,#c9cfd6);border-bottom:1px solid var(--s4);color:var(--s5);font-size:11px}
+.win .bar b{width:10px;height:10px;border-radius:50%;background:#aeb5bc;box-shadow:inset 0 1px 1px #fff9}
+.win .bar span{margin-left:8px}
+#term{margin:0;padding:12px 16px;min-height:9.2em;color:#dde2e8;font-size:clamp(11.5px,3.1vw,13.5px);line-height:1.65;white-space:pre-wrap;word-break:break-word}
+.tl{min-height:1.65em}.tl.ok{color:#b6e3c3}.tl.er{color:#ff9f9f}.tl.cat{color:#ffd9a0}
+.tl:last-child:after{content:"";display:inline-block;width:.55em;height:1.05em;background:#dde2e8;vertical-align:-.2em;margin-left:3px;animation:blink 1s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+.big{font-family:'Playfair Display',Georgia,serif;font-weight:700;font-size:clamp(64px,22vw,110px);line-height:1;margin:22px 0 0;letter-spacing:.04em}
+.silver{background:linear-gradient(110deg,#5f666e 0%,#aeb5bc 28%,#6b727a 50%,#c3c9cf 72%,#5f666e 100%);background-size:250% 100%;
+  -webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent;animation:shine 7s linear infinite}
+@keyframes shine{to{background-position:-250% 0}}
+.sub{font-family:'Playfair Display',Georgia,serif;font-style:italic;font-size:clamp(18px,5vw,24px);margin:6px 0 10px;color:var(--ink2)}
+.stagebox{max-width:320px;margin:0 auto;transition:max-width .6s}
+.stage{display:block;width:100%;height:auto;overflow:visible}
+<!--DANCE_CSS-->
+.playing .stagebox{max-width:150px}.playing .big{font-size:clamp(40px,12vw,56px);margin-top:14px}.playing .sub{display:none}
+/* кнопки */
+.b{font-family:inherit;font-weight:700;font-size:clamp(13px,3.6vw,15px);cursor:pointer;color:#fff;text-decoration:none;display:inline-block;text-align:center;
+  padding:13px 22px;border-radius:12px;border:1px solid #5f666e;background:linear-gradient(#6b737c,#3f464f);box-shadow:0 6px 18px #3f464f55,inset 0 1px 0 #ffffff55;transition:.2s}
+.b:hover,.b:focus{transform:translateY(-2px);outline:none;filter:brightness(1.12);box-shadow:0 10px 24px #3f464f66,inset 0 1px 0 #ffffff55}.b.ghost:hover,.b.ghost:focus{background:#f1f3f6;border-color:var(--s5);filter:none}.b:active{transform:scale(.97)}
+.b.ghost{background:#fff;color:var(--s5);box-shadow:none;border-color:var(--s4)}
+.b[disabled]{opacity:.45;cursor:default;transform:none}
+.lnk{background:none;border:0;font:inherit;font-size:12px;color:var(--s5);cursor:pointer;border-bottom:1px dashed var(--s4);padding:0;margin-top:10px}
+.back{display:inline-block;margin-top:22px;font-size:12px;color:var(--s5);text-decoration:none;border-bottom:1px dashed var(--s4);transition:.2s}
+.back:hover,.back:focus{color:var(--ink);border-bottom-color:var(--ink);outline:none}
+.lnk:hover,.lnk:focus{color:var(--ink);border-bottom-color:var(--ink);outline:none}
+.slot:hover,.slot:focus{border-color:var(--s5);outline:none}.reel button:hover,.reel button:focus{background:#e9ecf0;outline:none}
+.tile:not(.lk):hover{transform:scale(.96);box-shadow:0 0 0 2px #aeb5bc}
+.more:hover,.mx:hover{background:#fff;color:var(--ink)}
+[hidden]{display:none!important}
+/* игра */
+.panel{margin-top:18px;padding:18px 16px 20px;border:3px double var(--s4);border-radius:18px;background:linear-gradient(#fff,#f1f3f6);box-shadow:0 8px 28px #3f464f33;animation:pop .5s}
+@keyframes pop{from{opacity:0;transform:translateY(14px)}}
+.steps{display:flex;justify-content:center;gap:8px;margin-bottom:8px}
+.steps i{width:11px;height:11px;border-radius:50%;border:1.5px solid var(--s4);background:#fff}.steps i.on{background:var(--s5)}.steps i.cur{box-shadow:0 0 0 3px #aeb5bc88}
+.panel h3{font-family:'Playfair Display',Georgia,serif;font-weight:500;font-size:clamp(15px,4vw,18px);letter-spacing:.14em;text-transform:uppercase;margin:6px 0 8px;color:var(--s5)}
+.riddle{font-family:'Playfair Display',Georgia,serif;font-style:italic;font-size:clamp(16px,4.4vw,19px);line-height:1.45;margin:0 0 16px;color:var(--ink)}
+.msg{min-height:2.6em;margin:12px 0 0;font-size:12.5px;line-height:1.45;color:var(--ink2);white-space:pre-line}.msg.bad{color:#b04458}
+.row{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:12px}
+.ic{width:1.5em;height:1.5em;display:block;margin:auto}
+.slots,.pal{display:flex;justify-content:center;gap:10px}
+.pal{margin-top:14px;flex-wrap:wrap}
+.slot,.sym{width:clamp(52px,16vw,64px);height:clamp(52px,16vw,64px);border-radius:14px;border:2px solid var(--s4);background:#fff;color:var(--s5);cursor:pointer;font:inherit;font-size:22px;padding:0;transition:.15s}
+.slot{background:linear-gradient(#e9ecf0,#fff);border-style:dashed}.slot.f{border-style:solid;color:#3f464f}.slot.lk{background:#e6f1e9;border-color:#7fae8c;border-style:solid}
+.sym:hover,.sym:focus{transform:translateY(-2px);box-shadow:0 6px 14px #3f464f33;outline:none}
+.sym .ic,.slot .ic{width:56%;height:56%}
+.shake{animation:shake .4s}@keyframes shake{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+/* шифр-барабаны */
+.reels{display:flex;justify-content:center;gap:12px}
+.reel{display:flex;flex-direction:column;align-items:center;gap:6px;padding:8px 6px;border-radius:14px;background:linear-gradient(90deg,#aeb5bc,#fff 30%,#e9ecf0 60%,#8a929b);border:1px solid var(--s4);box-shadow:inset 0 0 10px #3f464f44}
+.reel button{width:46px;height:30px;border:0;border-radius:8px;background:#fff;color:var(--s5);font-size:14px;cursor:pointer;box-shadow:0 1px 4px #3f464f44}
+.reel button:active{transform:scale(.92)}.reel button[disabled]{opacity:.35;cursor:default}
+.reel .v{width:62px;height:48px;display:flex;align-items:center;justify-content:center;border-radius:8px;background:var(--graph);color:#f1f3f6;font-weight:700;font-size:clamp(15px,4.4vw,18px);box-shadow:inset 0 2px 8px #000a}
+.reel.lk .v{color:#b6e3c3}.v.tick{animation:tick .25s}@keyframes tick{from{transform:translateY(-8px);opacity:.3}}
+/* пазл-сердце */
+.puz{display:grid;grid-template-columns:repeat(3,1fr);gap:3px;width:min(76vw,300px);aspect-ratio:1;margin:0 auto;padding:3px;border-radius:14px;background:var(--s3);box-shadow:inset 0 0 0 1px var(--s4)}
+.tile{border:0;padding:0;border-radius:6px;cursor:pointer;background-color:#fff;background-size:300% 300%;transition:transform .15s,box-shadow .15s}
+.tile.sel{transform:scale(.92);box-shadow:0 0 0 3px #c4505f}.tile.lk{cursor:default;box-shadow:0 0 0 2px #7fae8c}
+.puz.whole{gap:0;padding:0;background:none;box-shadow:none;animation:beat 1.1s ease-in-out infinite}.puz.whole .tile{border-radius:0}
+@keyframes beat{0%,100%{transform:scale(1)}50%{transform:scale(1.06)}}
+/* финал */
+.ticket{position:relative;margin:4px auto 0;max-width:320px;padding:22px 18px 20px;border:3px double var(--s4);border-radius:16px;background:linear-gradient(135deg,#fff,#dfe3e8 55%,#fff);box-shadow:0 10px 30px #3f464f44;animation:pop .7s}
+.ticket:before,.ticket:after{content:"";position:absolute;top:50%;width:22px;height:22px;margin-top:-11px;border-radius:50%;background:#e9ecf0;border:1px solid var(--s4)}
+.ticket:before{left:-12px}.ticket:after{right:-12px}
+.ticket small{display:block;letter-spacing:.3em;text-transform:uppercase;font-size:10.5px;color:var(--s5)}
+.ticket .n{font-family:'Playfair Display',Georgia,serif;font-weight:700;font-size:clamp(46px,14vw,64px);line-height:1.1;margin:6px 0}
+/* котики */
+.catbox{position:fixed;left:12px;bottom:100px;z-index:8;display:flex;gap:10px;align-items:center;width:min(330px,calc(100vw - 24px));padding:10px 12px;text-align:left;
+  background:#1f242cf2;color:#f1f3f6;border:1px solid var(--s3);border-radius:14px;box-shadow:0 10px 30px #0007;transform:translateX(-130%);transition:transform .5s cubic-bezier(.2,.9,.3,1.2)}
+.catbox.on{transform:none}.catbox{cursor:pointer;padding-right:34px}
+.catbox .cx{position:absolute;top:4px;right:4px;width:30px;height:30px;border-radius:50%;border:0;background:#ffffff1f;color:#f1f3f6;font-size:18px;line-height:1;cursor:pointer;padding:0}.catbox .cx:hover{background:#ffffff40}
+.msg .mx2{display:inline-block;margin-left:8px;min-width:30px;height:30px;border-radius:50%;border:1px solid var(--s4);background:#fff;color:var(--ink);font-size:17px;line-height:1;cursor:pointer;vertical-align:middle;padding:0}
+.catbox img{width:54px;height:54px;border-radius:50%;object-fit:cover;object-position:50% 35%;border:2px solid #ffd9a0;flex:none}
+.catbox b{font-size:11px;color:#ffd9a0}.catbox p{margin:3px 0 0;font-size:12.5px;line-height:1.4;white-space:pre-line}
+.more{position:fixed;left:50%;bottom:16px;z-index:9;transform:translate(-50%,30px);opacity:0;pointer-events:none;transition:.35s;display:flex;align-items:center;gap:8px;
+  padding:9px 16px;border-radius:999px;border:1px solid var(--s4);background:#ffffffee;color:var(--s5);cursor:pointer;
+  font-family:'JetBrains Mono',ui-monospace,Menlo,monospace;font-size:12px;box-shadow:0 6px 20px #3f464f44}
+.more.on{opacity:1;transform:translate(-50%,0);pointer-events:auto}
+.more i{font-style:normal;display:inline-block;animation:nudge 1.2s ease-in-out infinite}
+@keyframes nudge{50%{transform:translateY(4px)}}
+/* модалка */
+.modal{position:fixed;inset:0;z-index:20;display:flex;align-items:center;justify-content:center;padding:16px;background:#1f242ccc;opacity:0;pointer-events:none;transition:opacity .3s}
+.modal.on{opacity:1;pointer-events:auto}
+.mbox{position:relative;width:min(100%,380px);padding:22px 18px 20px;text-align:center;border:3px double var(--s4);border-radius:20px;background:linear-gradient(#fff,#eceff3);box-shadow:0 20px 60px #0008;transform:translateY(20px) scale(.96);transition:transform .35s cubic-bezier(.2,.9,.3,1.2)}
+.modal.on .mbox{transform:none}
+.mbox .ticket{margin-bottom:12px}.mbox p{margin:0 0 16px;font-size:12.5px;line-height:1.55;color:var(--ink2)}
+.mx{position:absolute;top:8px;right:10px;width:34px;height:34px;border:0;border-radius:50%;background:none;font-size:26px;line-height:1;color:var(--s5);cursor:pointer}
+@media (prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.001s!important;transition-duration:.001s!important}}
+</style>
+<!--CURTAIN_HEAD-->
+</head>
+<body class="">
+<!--SYMBOLS-->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<symbol id="s-crown" viewBox="0 0 24 24"><path d="M3 19L4.5 7L9 12L12 5L15 12L19.5 7L21 19Z" fill="currentColor"/><rect x="3" y="20" width="18" height="2" rx="1" fill="currentColor"/></symbol>
+<symbol id="s-heart" viewBox="0 0 24 24"><path d="M12 21C4 15 2 10 5 7C8 4 11 6 12 8C13 6 16 4 19 7C22 10 20 15 12 21Z" fill="currentColor"/></symbol>
+<symbol id="s-key" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="7.5" cy="7.5" r="4"/><path d="M10.5 10.5L21 21M16 16l3-3M19 19l2-2"/></g></symbol>
+<symbol id="s-moon" viewBox="0 0 24 24"><path d="M16 3A9 9 0 1 0 21 14A7 7 0 0 1 16 3Z" fill="currentColor"/></symbol>
+<symbol id="s-star" viewBox="0 0 24 24"><path d="M12 2Q13 11 22 12Q13 13 12 22Q11 13 2 12Q11 11 12 2Z" fill="currentColor"/></symbol>
+</defs></svg>
+<main class="wrap" id="wrap">
+  <figure class="win">
+    <div class="bar"><b></b><b></b><b></b><span>love.exe — recovery mode</span></div>
+    <pre id="term" aria-live="polite"></pre>
+  </figure>
+  <div class="big silver">404</div>
+  <p class="sub">Ошибка: слишком много любви</p>
+  <div class="stagebox"><!--STAGE--></div>
+
+  <section id="intro" hidden style="margin-top:18px">
+    <p class="riddle" style="margin-bottom:14px">Кажется, наша любовь сломала систему. Поможешь её восстановить?<br><small style="font-style:normal;font-family:inherit;font-size:12px;color:var(--ink2)">Успешное восстановление будет вознаграждено.</small></p>
+    <button class="b" id="start" type="button">Восстановить систему</button>
+  </section>
+
+  <section id="game" class="panel" hidden>
+    <div class="steps" id="steps"><i></i><i></i><i></i></div>
+    <h3 id="lvtitle"></h3>
+    <p class="riddle" id="riddle"></p>
+    <div id="board"></div>
+    <p class="msg" id="msg"></p>
+    <div class="row">
+      <button class="b" id="check" type="button">Проверить</button>
+      <button class="b ghost" id="hint" type="button">Подсказка 0/3</button>
+    </div>
+  </section>
+
+  <section id="final" hidden style="margin-top:18px"></section>
+  <a class="back" href="javascript:window.parent!==window?window.parent.postMessage('love-close',location.origin):(history.length>1?history.back():(location.href='../'))">← вернуться к приглашению</a>
+</main>
+
+<div class="catbox" id="catbox" role="status"><img src="{{cats_img}}" alt=""><div><b>Чиса и Фикс</b><p id="catmsg"></p></div><button class="cx" id="catx" type="button" aria-label="Закрыть">×</button></div>
+<button class="more" id="more" type="button" aria-label="Прокрутить вниз">Листай вниз <i>↓</i></button>
+<div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="mname">
+  <div class="mbox">
+    <button class="mx" id="mclose" type="button" aria-label="Закрыть">×</button>
+    <div class="ticket"><small id="mname"></small><div class="n silver" id="mnum"></div></div>
+    <p id="mtext"></p>
+    <a class="b" id="msend" href="#" target="_blank" rel="noopener">Отправить номер невесте&nbsp;💌</a>
+  </div>
+</div>
+
+<script>/*AUDIO_JS*/</script>
+<script>
+(function () {
+  'use strict';
+  var snd = function (n, a) { try { if (window.SFX) SFX.play(n, a); } catch (e) {} };
+  if (window.SFX) { SFX.song('game'); SFX.layer(0); }
+  var $ = function (id) { return document.getElementById(id); };
+  var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var rand = function (a) { return a[Math.floor(Math.random() * a.length)]; };
+  var sleep = function (ms) { return new Promise(function (r) { setTimeout(r, ms); }); };
+
+  /* --- номер билета: по имени гостя (?name=) из списка в config.json --- */
+  var TICKETS = __TICKETS__;
+  var norm = function (x) { return String(x || '').toLowerCase().replace(/ё/g, 'е').replace(/\s+/g, ' ').replace(/^\s+|\s+$/g, ''); };
+  var hh = function (s) { s = 'wedding-2027|' + s; var a = 0x811c9dc5, b = 0x9747b28c; for (var k = 0; k < s.length; k++) { var c = s.charCodeAt(k); a ^= c; a = Math.imul(a, 16777619) >>> 0; b ^= c; b = Math.imul(b, 0x85ebca6b) >>> 0; b ^= b >>> 13; } return ('00000000' + a.toString(16)).slice(-8) + ('00000000' + (b >>> 0).toString(16)).slice(-8); };
+  var disp = function (t, g) { return t.first ? String(g).replace(/\s.*$/, '') : (t.display || ''); };
+  var guest = '', ticket = 0;
+  try { var mn = /[?&]name=([^&#]*)/.exec(location.search); if (mn) guest = decodeURIComponent(mn[1].replace(/\+/g, ' ')).replace(/^\s+|\s+$/g, '').slice(0, 80); } catch (e) {}
+  try { if (guest) localStorage.setItem('loveName', guest); else guest = localStorage.getItem('loveName') || ''; } catch (e) {}
+  var fem = false, shown = guest;
+  for (var ti = 0; ti < TICKETS.length; ti++) if (guest && TICKETS[ti].h === hh(norm(guest))) { ticket = TICKETS[ti].ticket; fem = TICKETS[ti].gender === 'f'; shown = disp(TICKETS[ti], guest) || guest; }
+  var tnum = ticket ? (ticket < 10 ? '0' + ticket : '' + ticket) : '';
+
+  /* --- прогресс --- */
+  var st = {};
+  try { st = JSON.parse(localStorage.getItem('loveState') || '{}') || {}; } catch (e) {}
+  st.level = st.level | 0;
+  if (!st.level) st.cat = 0; // новое прохождение — коты ещё никому не помогали
+  function save() { try { localStorage.setItem('loveState', JSON.stringify(st)); } catch (e) {} }
+
+  /* --- терминал --- */
+  var term = $('term'), queue = Promise.resolve();
+  var pending = 0;      /* строк в очереди печати: если набралась очередь, новые выводим сразу, чтобы терминал не отставал */
+  function line(text, cls) {
+    pending++;
+    queue = queue.then(function () {
+      pending--;
+      var p = document.createElement('div'); p.className = 'tl ' + (cls || '');
+      term.appendChild(p);
+      while (term.children.length > 6) term.removeChild(term.firstChild);
+      if (reduce || pending > 1) { p.textContent = text; return; }
+      return new Promise(function (res) {
+        var i = 0;
+        (function step() { p.textContent = text.slice(0, ++i); if (i % 3 === 1) snd('type'); if (i < text.length) setTimeout(step, 15); else setTimeout(res, 240); })();
+      });
+    });
+    return queue;
+  }
+
+  /* --- коты --- */
+  var catTimer, catSeen = false;
+  function catSay(text) {
+    $('catmsg').textContent = text; $('catbox').className = 'catbox on';
+    clearTimeout(catTimer); catTimer = setTimeout(hideCat, 7000);
+  }
+  function hideCat() { clearTimeout(catTimer); $('catbox').className = 'catbox'; }
+  $('catbox').onclick = hideCat;
+
+  /* --- сообщения --- */
+  var WRONG = ['Ошибка 403: сердце отказывается так биться 💔', 'Система сомневается. Попробуй ещё раз.', 'Почти… нет, не почти.', 'Баг в логике. У любви их нет, только фичи.', 'Хм. Это не похоже на правду.'];
+  var hintMode = false;
+  function msg(t, cls) {
+    var e = $('msg'); e.textContent = t || ''; e.className = 'msg ' + (cls || '');
+    if (hintMode && t) {   /* подсказку можно закрыть */
+      var x = document.createElement('button'); x.type = 'button'; x.className = 'mx2'; x.textContent = '×'; x.setAttribute('aria-label', 'Закрыть подсказку');
+      x.onclick = function () { snd('remove'); msg(''); }; e.appendChild(x);
+    }
+  }
+  function shake(el) { el.classList.remove('shake'); void el.offsetWidth; el.classList.add('shake'); }
+
+  /* ================= УРОВНИ ================= */
+  var cur = 0, fails = 0, hintN = 0, catHelped = !!st.cat, L = null;
+
+  /* ---- 1. Секретная комбинация ---- */
+  var SYMS = ['crown', 'heart', 'key', 'moon', 'star'], ANS1 = ['crown', 'heart', 'key'];
+  function icon(k) { return '<svg class="ic" viewBox="0 0 24 24"><use href="#s-' + k + '"/></svg>'; }
+  var L1 = {
+    title: 'Уровень 1 · Секретная комбинация', check: true,
+    riddle: 'Три знака открывают сердце. Первый носят на голове те, кто правит. Второй бьётся в груди. Третий отпирает двери общего дома.',
+    mount: function (b) {
+      var self = this; self.pick = []; self.lock = 0;
+      b.innerHTML = '<div class="slots" id="slots"></div><div class="pal" id="pal"></div><button class="lnk" id="reset" type="button">Сбросить комбинацию</button>';
+      var pal = $('pal');
+      SYMS.forEach(function (k) {
+        var bt = document.createElement('button'); bt.type = 'button'; bt.className = 'sym'; bt.setAttribute('aria-label', k); bt.innerHTML = icon(k);
+        bt.onclick = function () { if (self.pick.length < 3) { self.pick.push(k); snd('select', self.pick.length * 3); self.draw(); } };
+        pal.appendChild(bt);
+      });
+      $('reset').onclick = function () { snd('move'); self.pick = self.pick.slice(0, self.lock); self.draw(); };
+      self.draw();
+    },
+    draw: function () {
+      var self = this, s = $('slots'); s.innerHTML = '';
+      for (var i = 0; i < 3; i++) (function (i) {
+        var bt = document.createElement('button'); bt.type = 'button';
+        var k = self.pick[i];
+        bt.className = 'slot' + (k ? ' f' : '') + (i < self.lock ? ' lk' : '');
+        bt.innerHTML = k ? icon(k) : '?';
+        bt.onclick = function () { if (i >= self.lock && i < self.pick.length) { self.pick.splice(i, 1); snd('remove'); self.draw(); } };
+        s.appendChild(bt);
+      })(i);
+    },
+    test: function () {
+      if (this.pick.length < 3) { msg('Нужно выбрать три знака.'); return null; }
+      var ok = this.pick.join() === ANS1.join();
+      if (!ok) { shake($('slots')); this.pick = this.pick.slice(0, this.lock); this.draw(); }
+      return ok;
+    },
+    hint: function (n) {
+      if (n === 1) msg('Подсказка: ищи не названия, а смысл — кто правит, что бьётся и что отпирает.');
+      if (n === 2) {
+        var d = 0; while (d < 3 && this.pick[d] === ANS1[d]) d++;
+        if (d >= 3) { msg('Комбинация уже верная. Нажми «Проверить».'); return; }
+        this.pick[d] = ANS1[d]; this.lock = d + 1; this.draw();
+        msg('Знак №' + (d + 1) + ' поставлен на место. Всё, что стоит до него, уже верно.');
+      }
+      if (n === 3) { this.pick = ANS1.slice(); this.lock = 3; this.draw(); msg('Комбинация введена. Нажми «Проверить».'); }
+    },
+    solve: function () { this.pick = ANS1.slice(); this.lock = 3; this.draw(); }
+  };
+
+  /* ---- 2. Механический шифр ---- */
+  var OPT = [['4', '5', '6', '7', '8', '9'], ['ФЕВ', 'МАР', 'АПР', 'МАЙ', 'ИЮН', 'ИЮЛ'], ['2025', '2026', '2027', '2028', '2029', '2030']], ANS2 = [2, 1, 2];
+  var L2 = {
+    title: 'Уровень 2 · Механический шифр', check: true,
+    riddle: 'Замок откроется датой торжественного банкета: день, месяц и год. Если забыл' + (fem ? 'а' : '') + ', загляни в «Программу» приглашения.',
+    mount: function (b) {
+      var self = this; self.idx = [0, 3, 5]; self.lock = [false, false, false];
+      b.innerHTML = '<div class="reels" id="reels"></div>';
+      var r = $('reels');
+      for (var i = 0; i < 3; i++) (function (i) {
+        var d = document.createElement('div'); d.className = 'reel'; d.id = 'reel' + i;
+        d.innerHTML = '<button type="button" aria-label="дальше">▲</button><div class="v"></div><button type="button" aria-label="назад">▼</button>';
+        d.children[0].onclick = function () { self.move(i, 1); };
+        d.children[2].onclick = function () { self.move(i, -1); };
+        r.appendChild(d);
+      })(i);
+      self.draw();
+    },
+    move: function (i, d) { snd('ratchet'); var n = OPT[i].length; this.idx[i] = (this.idx[i] + d + n) % n; this.draw(i); },
+    draw: function (tick) {
+      for (var i = 0; i < 3; i++) {
+        var d = $('reel' + i), v = d.children[1];
+        v.textContent = OPT[i][this.idx[i]];
+        d.className = 'reel' + (this.lock[i] ? ' lk' : '');
+        d.children[0].disabled = d.children[2].disabled = this.lock[i];
+        if (tick === i) { v.classList.remove('tick'); void v.offsetWidth; v.classList.add('tick'); }
+      }
+    },
+    test: function () {
+      var ok = this.idx.join() === ANS2.join();
+      if (!ok) shake($('reels'));
+      return ok;
+    },
+    hint: function (n) {
+      if (n === 1) msg('Подсказка: дата банкета есть в «Программе» приглашения, в самом начале списка.');
+      if (n === 2) {
+        var w = -1;
+        for (var i = 0; i < 3; i++) { if (this.idx[i] === ANS2[i]) this.lock[i] = true; else if (w < 0) w = i; }
+        if (w < 0) { this.draw(); msg('Все барабаны уже стоят верно. Нажми «Проверить».'); return; }
+        this.idx[w] = ANS2[w]; this.lock[w] = true; this.draw(w);
+        msg('Барабан №' + (w + 1) + ' выставлен верно и закреплён. Остальные твои.');
+      }
+      if (n === 3) { this.solve(); msg('Шифр выставлен. Нажми «Проверить».'); }
+    },
+    solve: function () { this.idx = ANS2.slice(); this.lock = [true, true, true]; this.draw(); }
+  };
+
+  /* ---- 3. Разбитое сердце ---- */
+  var HEART = (function () {
+    var svg = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 300"><defs>' +
+      '<linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#b9c1cb"/></linearGradient>' +
+      '<linearGradient id="hg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f0b3bd"/><stop offset=".55" stop-color="#cf6678"/><stop offset="1" stop-color="#8f2f43"/></linearGradient>' +
+      '<pattern id="dm" width="30" height="30" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><path d="M0 15H30M15 0V30" stroke="#8a929b" stroke-width=".6" opacity=".35"/></pattern></defs>' +
+      '<rect width="300" height="300" fill="url(#bg)"/><rect width="300" height="300" fill="url(#dm)"/>' +
+      '<rect x="8" y="8" width="284" height="284" rx="10" fill="none" stroke="#8a929b" stroke-width="3" stroke-dasharray="2 7" stroke-linecap="round"/>' +
+      '<path d="M150 266C42 190 22 112 70 72C108 42 146 68 150 98C154 68 192 42 230 72C278 112 258 190 150 266Z" fill="url(#hg)" stroke="#5f666e" stroke-width="6" stroke-linejoin="round"/>' +
+      '<path d="M82 92C96 78 120 80 130 96" fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round" opacity=".65"/>' +
+      '<text x="150" y="168" text-anchor="middle" font-family="Georgia,serif" font-size="46" font-weight="700" fill="#fff" stroke="#8f2f43" stroke-width="1">{{bride_i}} ♥ {{groom_i}}</text>' +
+      '<g fill="#fff" stroke="#8a929b" stroke-width="1"><path d="M30 30Q31 40 41 41Q31 42 30 52Q29 42 19 41Q29 40 30 30Z"/><path d="M270 250Q271 260 281 261Q271 262 270 272Q269 262 259 261Q269 260 270 250Z"/><path d="M262 34Q263 42 271 43Q263 44 262 52Q261 44 253 43Q261 42 262 34Z"/><path d="M36 246Q37 254 45 255Q37 256 36 264Q35 256 27 255Q35 254 36 246Z"/></g></svg>';
+    return 'url("data:image/svg+xml,' + encodeURIComponent(svg) + '")';
+  })();
+  var L3 = {
+    title: 'Уровень 3 · Разбитое сердце', check: false,
+    riddle: 'Сердце раскололось на девять частей. Нажимай на две части подряд, чтобы поменять их местами, и собери его заново.',
+    mount: function (b) {
+      var self = this; self.sel = -1; self.moves = 0; self.lock = {};
+      self.order = [0, 1, 2, 3, 4, 5, 6, 7, 8];
+      do { for (var i = 8; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)), t = self.order[i]; self.order[i] = self.order[j]; self.order[j] = t; } } while (self.solved());
+      b.innerHTML = '<div class="puz" id="puz"></div>'; self.draw();
+    },
+    solved: function () { for (var i = 0; i < 9; i++) if (this.order[i] !== i) return false; return true; },
+    draw: function () {
+      var self = this, p = $('puz'); p.innerHTML = '';
+      for (var i = 0; i < 9; i++) (function (i) {
+        var id = self.order[i], bt = document.createElement('button'); bt.type = 'button';
+        bt.className = 'tile' + (self.sel === i ? ' sel' : '') + (self.lock[i] ? ' lk' : '');
+        bt.style.backgroundImage = HEART; bt.style.backgroundPosition = (id % 3) * 50 + '% ' + Math.floor(id / 3) * 50 + '%';
+        bt.setAttribute('aria-label', 'часть ' + (i + 1));
+        bt.onclick = function () { self.tap(i); };
+        p.appendChild(bt);
+      })(i);
+      if (self.solved()) p.classList.add('whole');
+    },
+    tap: function (i) {
+      if (this.lock[i]) return;
+      if (this.sel < 0) { this.sel = i; snd('select', 4); this.draw(); return; }
+      if (this.sel !== i) {
+        var t = this.order[i]; this.order[i] = this.order[this.sel]; this.order[this.sel] = t; this.moves++; snd('move');
+      } else snd('remove');
+      this.sel = -1; this.draw();
+      if (this.solved()) { win(); return; }
+      if (this.moves > 0 && this.moves % 9 === 0) { msg(rand(WRONG), 'bad'); onFail(true); }
+    },
+    place: function (id) {
+      var at = this.order.indexOf(id), t = this.order[id]; this.order[id] = id; this.order[at] = t; this.lock[id] = true;
+      if (this.order[at] === at) this.lock[at] = true;
+    },
+    hint: function (n) {
+      if (n === 1) msg('Подсказка: смотри на градиент рамки. Светлее — слева сверху, темнее — справа снизу.');
+      if (n === 2) {
+        var left = 3;
+        for (var i = 0; i < 9 && left > 0; i++) if (this.order[i] !== i) { this.place(i); left--; }
+        this.sel = -1; this.draw(); msg('Три части встали на место и закреплены. Уже собранное я не трогала.');
+      }
+      if (n === 3) { for (var j = 0; j < 9; j++) if (this.order[j] !== j) this.place(j); this.sel = -1; this.draw(); if (this.solved()) setTimeout(win, 700); }
+    },
+    solve: function () { for (var i = 0; i < 9; i++) if (this.order[i] !== i) this.place(i); this.sel = -1; this.draw(); }
+  };
+  var LV = [L1, L2, L3];
+
+  /* ================= ХОД ИГРЫ ================= */
+  function steps() { var s = $('steps').children; for (var i = 0; i < 3; i++) s[i].className = i < cur ? 'on' : (i === cur ? 'cur' : ''); }
+  function updHint() { $('hint').textContent = 'Подсказка ' + hintN + '/3'; $('hint').disabled = hintN >= 3; }
+  function startLevel(i) {
+    cur = i; fails = 0; hintN = 0; L = LV[i];
+    if (window.SFX) SFX.layer(i + 1);
+    snd('move');
+    document.body.classList.add('playing');
+    $('intro').hidden = true; $('final').hidden = true; $('game').hidden = false;
+    $('lvtitle').textContent = L.title; $('riddle').textContent = L.riddle; $('check').hidden = !L.check;
+    msg(''); steps(); updHint(); L.mount($('board'));
+    line('> Запуск модуля ' + (i + 1) + ' из 3…');
+  }
+  function onFail(soft) {
+    snd('wrong'); fails++;
+    if (fails >= 3 && (fails - 3) % 2 === 0) callCat();
+  }
+  function callCat() {
+    snd('meow', .9 + Math.random() * .4);
+    var first = !catSeen; catSeen = true; catHelped = true; st.cat = 1; save();
+    if (hintN < 3) {
+      hintN++; hintMode = true; try { L.hint(hintN); } finally { hintMode = false; } updHint();
+      catSay(first ? 'Человек, ты серьёзно?\nЛадно. Садись, сейчас покажу, как надо.' : 'Мурр. Ладно, держи ещё одну подсказку.');
+      line('> Кот вмешался в процесс восстановления.', 'cat');
+    } else {
+      catSay('Всё. Отойди от клавиатуры,\nдальше я сам.');
+      line('> Аварийное восстановление запущено котами.', 'cat');
+      L.solve(); setTimeout(win, 1100);
+    }
+  }
+  var busy = false;
+  function win() {
+    if (busy) return; busy = true; snd('win');
+    msg('Модуль восстановлен ✔'); line('> Модуль ' + (cur + 1) + ' восстановлен.', 'ok');
+    st.level = Math.max(st.level, cur + 1); save();
+    setTimeout(function () { busy = false; if (cur < 2) startLevel(cur + 1); else finish(); }, 1500);
+  }
+  function finish() {
+    st.level = 3; save(); snd('final'); if (window.SFX) SFX.song('invite', 192);
+    $('game').hidden = true; document.body.classList.add('playing');
+    line('> Система восстановлена.', 'ok');
+    if (catHelped) line('> Система восстановлена при технической поддержке котов.', 'cat');
+    showFinal(true);
+  }
+  function showFinal(fresh) {
+    var f = $('final'); $('intro').hidden = true; $('game').hidden = true; f.hidden = false;
+    f.innerHTML = '<p class="riddle" style="margin-bottom:14px">Награда ждёт тебя. Забери секретный билет&nbsp;🎁</p>' +
+      '<button class="b" id="open" type="button">Открыть секретный билет</button><br>' +
+      '<button class="lnk" id="again" type="button">Пройти ещё раз для удовольствия</button>';
+    $('open').onclick = openModal;
+    $('again').onclick = function () { st.level = 0; st.cat = 0; save(); location.reload(); };
+    if (fresh) setTimeout(openModal, 1400);
+  }
+  function openModal() {
+    $('mname').textContent = shown ? shown + ', твой номер' : 'Твой номер';
+    $('mnum').textContent = tnum ? '№ ' + tnum : '№ ?';
+    $('mtext').textContent = tnum ? 'Подарки мы вручим на празднике. Назови этот номер, и награда твоя. А ещё отправь его невесте, чтобы она знала, что ты справил' + (fem ? 'ась' : 'ся') + ' 😉' :
+      'К этой ссылке не привязан номер. Открой игру из своего именного приглашения.';
+    $('msend').hidden = !tnum;
+    if (tnum) $('msend').href = 'https://t.me/{{telegram}}?text=' + encodeURIComponent((guest ? guest + ': ' : '') + 'Я знаю о твоём плане 👀 Мой секретный билет — №' + tnum + ' 🎟');
+    snd('modal'); $('modal').className = 'modal on'; $('mclose').focus();
+  }
+  function closeModal() { if ($('modal').className.indexOf('on') > -1) snd('remove'); $('modal').className = 'modal'; }
+  $('mclose').onclick = closeModal;
+  $('modal').addEventListener('click', function (e) { if (e.target === this) closeModal(); });
+  document.addEventListener('keydown', function (e) { if (e.keyCode === 27) { closeModal(); hideCat(); } });
+
+  $('check').onclick = function () {
+    snd('tick');
+    var r = L.test(); if (r === null) return;
+    if (r) win(); else { msg(rand(WRONG), 'bad'); onFail(); }
+  };
+  $('hint').onclick = function () {
+    if (hintN >= 3) return; snd('hint'); hintN++; catHelped = true; st.cat = 1; save(); hintMode = true; try { L.hint(hintN); } finally { hintMode = false; } updHint();
+    catSay(rand(['Мурр. Подсказка от нас с Фиксом.\nЗа сметану.', 'Чиса шепчет: «Смотри внимательнее».\nФикс кивает.', 'Подсказка выдана.\nКоты оставляют за собой право мурлыкать.']));
+  };
+  $('start').onclick = function () { snd('select', 7); startLevel(Math.min(st.level, 2)); };
+
+
+  /* --- подсказка «листай вниз», если контент не помещается на экране --- */
+  (function () {
+    var more = $('more');
+    function upd() {
+      var left = document.documentElement.scrollHeight - (window.pageYOffset + window.innerHeight);
+      var modalOpen = $('modal').className.indexOf('on') > -1;
+      more.className = 'more' + (left > 70 && !modalOpen ? ' on' : '');
+    }
+    more.onclick = function () { snd('move'); window.scrollBy({ top: Math.round(window.innerHeight * 0.7), behavior: reduce ? 'auto' : 'smooth' }); };
+    window.addEventListener('scroll', upd, { passive: true }); window.addEventListener('resize', upd);
+    setInterval(upd, 500); upd();
+  })();
+
+  /* ================= ЗАПУСК ================= */
+  /* на страницу пришли «за занавесом»: сначала играет анимация перехода, и только потом в терминале пишутся строки */
+  (window.CV ? CV.whenOpen : function (f) { f(); })(function () {
+    if (st.level >= 3) {
+      if (window.SFX) SFX.song('invite', 192);
+      line('> Система уже восстановлена.', 'ok'); line('> Секретный билет у тебя в кармане.', 'ok'); showFinal(false);
+    } else if (st.level > 0) {
+      line('> Error 404: слишком много любви'); line('> Продолжаем восстановление…');
+      $('start').textContent = 'Продолжить восстановление'; $('intro').hidden = false;
+    } else {
+      ['> Error 404: слишком много любви', '> Обнаружена критическая ошибка.', '> Уровень любви превышает допустимые значения.',
+       '> Автоматическое восстановление невозможно.', '> Требуется вмешательство пользователя.', '> Внимание: успешное восстановление будет вознаграждено.'].forEach(function (t) { line(t); });
+      var shown = false, show = function () { if (!shown) { shown = true; if ($('game').hidden) $('intro').hidden = false; } };
+      queue.then(show); setTimeout(show, 3800);
+    }
+  });
+})();
+</script>
+</body>
+</html>
