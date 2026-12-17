@@ -207,7 +207,8 @@ html.gate-on .card{opacity:0}
 .js .rv.in{opacity:1;transform:none}
 @media (max-width:380px){.cd div{min-width:2.8em}}
 @media (prefers-reduced-motion:reduce){
-  *,*:before,*:after{animation-duration:.001s!important;animation-iteration-count:1!important;transition:none!important}
+  /* танец пары (.stage) остаётся плавным и спокойным; всё остальное — без анимаций */
+  *:not(.stage):not(.stage *),*:not(.stage):not(.stage *):before,*:not(.stage):not(.stage *):after{animation-duration:.001s!important;animation-iteration-count:1!important;transition:none!important}
   .js .rv{opacity:1;transform:none}
 }
 html.love-open body>*:not(iframe):not(.cv-seal){visibility:hidden}
