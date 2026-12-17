@@ -31,7 +31,7 @@
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html{-webkit-text-size-adjust:100%}
 body{margin:0;min-height:100vh;padding:clamp(10px,3vw,40px) clamp(8px,3vw,24px);display:flex;justify-content:center;
-  font-family:'Cormorant Garamond',Georgia,'Times New Roman',serif;color:var(--ink);font-size:clamp(17px,2.6vw,20px);
+  font-family:'Cormorant Garamond',Georgia,'Times New Roman',serif;color:var(--ink);font-size:clamp(17px,2.6vw,20px);line-height:1.5;
   background:#dfe3e8 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='60' height='80' viewBox='0 0 60 80'%3E%3Cg fill='none' stroke='%238a929b' stroke-width='1.1' stroke-linecap='round'%3E%3Cpath d='M30 4C22 16 14 20 14 30C14 38 22 40 30 34C38 40 46 38 46 30C46 20 38 16 30 4Z'/%3E%3Cpath d='M30 38V76M14 54C20 54 26 50 30 44C34 50 40 54 46 54M18 68C24 64 28 68 30 72C32 68 36 64 42 68'/%3E%3Cpath d='M0 44C6 44 10 40 12 34M60 44C54 44 50 40 48 34M0 4C6 6 10 12 8 18M60 4C54 6 50 12 52 18'/%3E%3C/g%3E%3C/svg%3E") 0 0/84px 112px fixed;overflow-x:hidden;position:relative}
 body:before{content:"";position:fixed;inset:0;pointer-events:none;background:radial-gradient(ellipse at 50% 35%,#ffffffcc 0,#e9ecf055 55%,#9aa3ad99 100%)}
 .silver{background:linear-gradient(110deg,#5f666e 0%,#aeb5bc 28%,#6b727a 50%,#c3c9cf 72%,#5f666e 100%);background-size:250% 100%;
@@ -121,7 +121,7 @@ h2:before,h2:after{content:"";display:inline-block;width:clamp(16px,6vw,34px);he
 .maps{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:16px}
 .maps.top{margin:0 0 16px}
 .ic{width:1.25em;height:1.25em;vertical-align:-.28em;margin-right:8px;flex:none}
-.maps .btn{display:inline-flex;align-items:center}
+.maps .btn{display:inline-flex;align-items:center;justify-content:center;width:min(100%,230px);box-sizing:border-box}
 .venue{background:#fff;border:1px solid var(--s4);border-radius:14px;padding:20px 18px;box-shadow:0 4px 18px #3f464f14;text-align:center}
 .vlabel{font-size:.72em;letter-spacing:.2em;text-transform:uppercase;color:var(--ink2);margin-bottom:4px}
 .vname{font-family:'Playfair Display',serif;font-size:clamp(22px,6vw,28px);line-height:1.2;margin:0 0 16px;color:var(--graph)}
@@ -144,7 +144,7 @@ h2:before,h2:after{content:"";display:inline-block;width:clamp(16px,6vw,34px);he
   padding:13px 20px;border-radius:999px;border:1px solid var(--s4);color:var(--graph);background:linear-gradient(135deg,#fff,#cfd5dc 55%,#f4f6f8);
   font-weight:700;box-shadow:0 4px 18px #3f464f33;transition:transform .15s,box-shadow .15s}
 .btn:hover,.btn:focus{transform:translateY(-2px);box-shadow:0 8px 26px #3f464f55;outline:none}
-.rsvp .btn{text-align:center;line-height:1.25;display:inline-flex;flex-direction:column;justify-content:center;min-width:min(100%,210px);padding-top:12px;padding-bottom:12px}
+.rsvp .btn{text-align:center;line-height:1.25;display:inline-flex;flex-direction:column;justify-content:center;width:min(100%,240px);box-sizing:border-box;padding-top:12px;padding-bottom:12px}
 .rsvp .btn .big{order:-1;font-size:clamp(19px,5.4vw,23px);font-weight:700;margin:0 0 4px;font-family:'Playfair Display',Georgia,serif}
 .rsvp .btn .cmd{font-size:clamp(11px,3vw,12px);opacity:.75}
 .btn .cmd{display:block;font-size:clamp(17px,4.8vw,21px)}
@@ -507,7 +507,7 @@ html.gate-on .card{opacity:0}
     <button class="pet" type="button" id="pet"><span data-v="Нажмите на фото, чтобы погладить">Нажми на фото, чтобы погладить</span>&nbsp;🐾</button>
   </div>
 
-  <p class="foot rv">Собрано с <a class="lv" href="love/" title="404" aria-label="секретная страница">♥</a> командой: {{bride}} (frontend), {{groom}} (backend), Чиса и Фикс (QA) · 0 errors, 0 warnings<br>psst… <span data-v="попробуйте">попробуй</span> <span class="kkeys">↑ ↑ ↓ ↓ ← → ← → B A</span></p>
+  <p class="foot rv">Собрано с <a class="lv" href="love/" title="404" aria-label="секретная страница">♥</a> командой: {{bride}} (frontend), {{groom}} (frontend), Чиса и Фикс (QA) · 0 errors, 0 warnings<br>psst… <span data-v="попробуйте">попробуй</span> <span class="kkeys">↑ ↑ ↓ ↓ ← → ← → B A</span></p>
   <div class="kpad" id="kpad" aria-label="Секретный код">
     <div class="kr"><button type="button" data-k="38" aria-label="Вверх">↑</button></div>
     <div class="kr"><button type="button" data-k="37" aria-label="Влево">←</button><button type="button" data-k="40" aria-label="Вниз">↓</button><button type="button" data-k="39" aria-label="Вправо">→</button></div>

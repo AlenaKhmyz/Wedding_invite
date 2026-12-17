@@ -86,6 +86,8 @@ _bf = root / "extras" / "btnfx.js"
 if _bf.exists(): AUDIO_JS += "\n" + _bf.read_text(encoding="utf-8")
 _cv = root / "extras" / "curtain.js"
 if _cv.exists(): AUDIO_JS += "\n" + _cv.read_text(encoding="utf-8")
+_ef = root / "extras" / "emojifix.js"
+if _ef.exists(): AUDIO_JS += "\n" + _ef.read_text(encoding="utf-8")
 _ch = root / "extras" / "curtain-head.html"
 CURTAIN_HEAD = _ch.read_text(encoding="utf-8") if _ch.exists() else ""
 guests = list(csv.DictReader((root / "guests.csv").open(encoding="utf-8")))
