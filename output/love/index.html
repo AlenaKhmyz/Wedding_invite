@@ -61,17 +61,11 @@ body{margin:0;min-height:100vh;padding:clamp(14px,4vw,40px) clamp(10px,3vw,24px)
 .playing .stagebox{max-width:150px}.playing .big{font-size:clamp(40px,12vw,56px);margin-top:14px}.playing .sub{display:none}
 /* кнопки */
 .b{font-family:inherit;font-weight:700;font-size:clamp(13px,3.6vw,15px);cursor:pointer;color:#fff;text-decoration:none;display:inline-block;text-align:center;
-  padding:13px 22px;border-radius:12px;border:1px solid #5f666e;background:linear-gradient(#6b737c,#3f464f);box-shadow:0 6px 18px #3f464f55,inset 0 1px 0 #ffffff55;transition:.2s}
-.b:hover,.b:focus{transform:translateY(-2px);outline:none;filter:brightness(1.12);box-shadow:0 10px 24px #3f464f66,inset 0 1px 0 #ffffff55}.b.ghost:hover,.b.ghost:focus{background:#f1f3f6;border-color:var(--s5);filter:none}.b:active{transform:scale(.97)}
+  padding:13px 22px;border-radius:12px;border:1px solid #5f666e;background:linear-gradient(#6b737c,#3f464f);box-shadow:0 6px 18px #3f464f55,inset 0 1px 0 #ffffff55;transition:.2s}.b:focus-visible{transform:translateY(-2px);outline:none;filter:brightness(1.12);box-shadow:0 10px 24px #3f464f66,inset 0 1px 0 #ffffff55}@media (hover:hover) and (pointer:fine){.b:hover{transform:translateY(-2px);outline:none;filter:brightness(1.12);box-shadow:0 10px 24px #3f464f66,inset 0 1px 0 #ffffff55}}.b.ghost:focus-visible{background:#f1f3f6;border-color:var(--s5);filter:none}@media (hover:hover) and (pointer:fine){.b.ghost:hover{background:#f1f3f6;border-color:var(--s5);filter:none}}.b:active{transform:scale(.97)}
 .b.ghost{background:#fff;color:var(--s5);box-shadow:none;border-color:var(--s4)}
 .b[disabled]{opacity:.45;cursor:default;transform:none}
 .lnk{background:none;border:0;font:inherit;font-size:12px;color:var(--s5);cursor:pointer;border-bottom:1px dashed var(--s4);padding:0;margin-top:10px}
-.back{display:inline-block;margin-top:22px;font-size:12px;color:var(--s5);text-decoration:none;border-bottom:1px dashed var(--s4);transition:.2s}
-.back:hover,.back:focus{color:var(--ink);border-bottom-color:var(--ink);outline:none}
-.lnk:hover,.lnk:focus{color:var(--ink);border-bottom-color:var(--ink);outline:none}
-.slot:hover,.slot:focus{border-color:var(--s5);outline:none}.reel button:hover,.reel button:focus{background:#e9ecf0;outline:none}
-.tile:not(.lk):hover{transform:scale(.96);box-shadow:0 0 0 2px #aeb5bc}
-.more:hover,.mx:hover{background:#fff;color:var(--ink)}
+.back{display:inline-block;margin-top:22px;font-size:12px;color:var(--s5);text-decoration:none;border-bottom:1px dashed var(--s4);transition:.2s}.back:focus-visible{color:var(--ink);border-bottom-color:var(--ink);outline:none}@media (hover:hover) and (pointer:fine){.back:hover{color:var(--ink);border-bottom-color:var(--ink);outline:none}}.lnk:focus-visible{color:var(--ink);border-bottom-color:var(--ink);outline:none}@media (hover:hover) and (pointer:fine){.lnk:hover{color:var(--ink);border-bottom-color:var(--ink);outline:none}}.slot:focus-visible{border-color:var(--s5);outline:none}@media (hover:hover) and (pointer:fine){.slot:hover{border-color:var(--s5);outline:none}}.reel button:focus-visible{background:#e9ecf0;outline:none}@media (hover:hover) and (pointer:fine){.reel button:hover{background:#e9ecf0;outline:none}}@media (hover:hover) and (pointer:fine){.tile:not(.lk):hover{transform:scale(.96);box-shadow:0 0 0 2px #aeb5bc}}@media (hover:hover) and (pointer:fine){.more:hover,.mx:hover{background:#fff;color:var(--ink)}}
 [hidden]{display:none!important}
 /* игра */
 .panel{margin-top:18px;padding:18px 16px 20px;border:3px double var(--s4);border-radius:18px;background:linear-gradient(#fff,#f1f3f6);box-shadow:0 8px 28px #3f464f33;animation:pop .5s}
@@ -86,8 +80,7 @@ body{margin:0;min-height:100vh;padding:clamp(14px,4vw,40px) clamp(10px,3vw,24px)
 .slots,.pal{display:flex;justify-content:center;gap:10px}
 .pal{margin-top:14px;flex-wrap:wrap}
 .slot,.sym{width:clamp(52px,16vw,64px);height:clamp(52px,16vw,64px);border-radius:14px;border:2px solid var(--s4);background:#fff;color:var(--s5);cursor:pointer;font:inherit;font-size:22px;padding:0;transition:.15s}
-.slot{background:linear-gradient(#e9ecf0,#fff);border-style:dashed}.slot.f{border-style:solid;color:#3f464f}.slot.lk{background:#e6f1e9;border-color:#7fae8c;border-style:solid}
-.sym:hover,.sym:focus{transform:translateY(-2px);box-shadow:0 6px 14px #3f464f33;outline:none}
+.slot{background:linear-gradient(#e9ecf0,#fff);border-style:dashed}.slot.f{border-style:solid;color:#3f464f}.slot.lk{background:#e6f1e9;border-color:#7fae8c;border-style:solid}.sym:focus-visible{transform:translateY(-2px);box-shadow:0 6px 14px #3f464f33;outline:none}@media (hover:hover) and (pointer:fine){.sym:hover{transform:translateY(-2px);box-shadow:0 6px 14px #3f464f33;outline:none}}
 .sym .ic,.slot .ic{width:56%;height:56%}
 .shake{animation:shake .4s}@keyframes shake{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
 /* шифр-барабаны */
@@ -113,7 +106,7 @@ body{margin:0;min-height:100vh;padding:clamp(14px,4vw,40px) clamp(10px,3vw,24px)
 .catbox{position:fixed;left:12px;bottom:100px;z-index:8;display:flex;gap:10px;align-items:center;width:min(330px,calc(100vw - 24px));padding:10px 12px;text-align:left;
   background:#1f242cf2;color:#f1f3f6;border:1px solid var(--s3);border-radius:14px;box-shadow:0 10px 30px #0007;transform:translateX(-130%);transition:transform .5s cubic-bezier(.2,.9,.3,1.2)}
 .catbox.on{transform:none}.catbox{cursor:pointer;padding-right:34px}
-.catbox .cx{position:absolute;top:4px;right:4px;width:30px;height:30px;border-radius:50%;border:0;background:#ffffff1f;color:#f1f3f6;font-size:18px;line-height:1;cursor:pointer;padding:0}.catbox .cx:hover{background:#ffffff40}
+.catbox .cx{position:absolute;top:4px;right:4px;width:30px;height:30px;border-radius:50%;border:0;background:#ffffff1f;color:#f1f3f6;font-size:18px;line-height:1;cursor:pointer;padding:0}@media (hover:hover) and (pointer:fine){.catbox .cx:hover{background:#ffffff40}}
 .msg .mx2{display:inline-block;margin-left:8px;min-width:30px;height:30px;border-radius:50%;border:1px solid var(--s4);background:#fff;color:var(--ink);font-size:17px;line-height:1;cursor:pointer;vertical-align:middle;padding:0}
 .catbox img{width:54px;height:54px;border-radius:50%;object-fit:cover;object-position:50% 35%;border:2px solid #ffd9a0;flex:none}
 .catbox b{font-size:11px;color:#ffd9a0}.catbox p{margin:3px 0 0;font-size:12.5px;line-height:1.4;white-space:pre-line}
@@ -736,7 +729,7 @@ html.cv-closed .cv-seal{opacity:1;transform:scale(1);transition:opacity .3s .35s
     st.textContent = '.snd{position:fixed;top:max(10px,env(safe-area-inset-top));right:max(10px,env(safe-area-inset-right));z-index:30;width:44px;height:44px;border-radius:50%;' +
       'border:1px solid var(--s4,#aeb5bc);background:#ffffffdd;color:var(--s5,#5f666e);cursor:pointer;padding:0;display:flex;align-items:center;justify-content:center;' +
       'box-shadow:0 4px 14px #3f464f44;-webkit-tap-highlight-color:transparent;transition:transform .15s}' +
-      '.snd:hover,.snd:focus{transform:scale(1.08);box-shadow:0 6px 18px #3f464f66;outline:none}.snd:active{transform:scale(.92)}.snd svg{width:22px;height:22px}.snd .w{display:none}.snd.on .w{display:inline}.snd.on .x{display:none}' +
+      ''+'@media (hover:hover) and (pointer:fine){.snd:hover{transform:scale(1.08);box-shadow:0 6px 18px #3f464f66}}.snd:focus-visible{transform:scale(1.08);box-shadow:0 6px 18px #3f464f66;outline:none}.snd:focus:not(:focus-visible){outline:none}.snd:active{transform:scale(.92)}.snd svg{width:22px;height:22px}.snd .w{display:none}.snd.on .w{display:inline}.snd.on .x{display:none}' +
       '.snd.on{background:#fff;color:#b04458}';
     document.head.appendChild(st);
     btn = document.createElement('button'); btn.type = 'button'; btn.id = 'snd';
@@ -768,10 +761,28 @@ html.cv-closed .cv-seal{opacity:1;transform:scale(1);transition:opacity .3s .35s
         ctx.onstatechange = auto; setTimeout(auto, 0);
       } catch (e) {}
     }
+    /* вернулись из другого приложения/вкладки (например, из Telegram): iOS оставляет звук «прерванным» — будим его и запускаем музыку заново */
+    var wakeArmed = false;
+    function wake() {
+      if (!ctx || !on || held) return;
+      var go = function () { if (on && !held && ctx.state === 'running' && E) E.start(E.name || want, E.name ? E.step : wantFrom); };
+      var p; try { p = ctx.resume(); } catch (e) {}
+      if (p && p.then) p.then(go, function () {}); else go();
+      if (ctx.state !== 'running') armWake();
+    }
+    function armWake() {   /* если сама вернуть звук не вышло — сделаем это при первом касании */
+      if (wakeArmed || !ctx) return; wakeArmed = true;
+      var h = function () { if (ctx.state === 'running') { off(); return; } wake(); };
+      var off = function () { wakeArmed = false; evs.forEach(function (n) { document.removeEventListener(n, h, true); }); };
+      evs.forEach(function (n) { document.addEventListener(n, h, true); });
+      ctx.addEventListener('statechange', function sc() { if (ctx.state === 'running') { ctx.removeEventListener('statechange', sc); off(); } });
+    }
     document.addEventListener('visibilitychange', function () {
       if (!ctx) return;
-      if (document.hidden) ctx.suspend(); else if (on) ctx.resume();
+      if (document.hidden) { try { ctx.suspend(); } catch (e) {} } else wake();
     });
+    window.addEventListener('pageshow', wake);
+    window.addEventListener('focus', wake);
   }
 })();
 
@@ -785,13 +796,13 @@ html.cv-closed .cv-seal{opacity:1;transform:scale(1);transition:opacity .3s .35s
     /* блик: диагональная полоса пробегает по кнопке */
     '.btn:after,.b:after,.pet:after{content:"";position:absolute;top:0;left:-70%;width:45%;height:100%;pointer-events:none;z-index:1;' +
       'background:linear-gradient(100deg,transparent,#ffffffcc 50%,transparent);transform:skewX(-20deg);transition:left .7s cubic-bezier(.2,.7,.2,1)}' +
-    '.btn:hover:after,.btn:focus:after,.b:hover:after,.b:focus:after,.pet:hover:after{left:130%;animation:none}' +
+    '@media (hover:hover) and (pointer:fine){.btn:hover:after,.b:hover:after,.pet:hover:after{left:130%;animation:none}}.btn:focus-visible:after,.b:focus-visible:after{left:130%;animation:none}' +
     '.b[disabled]:after{display:none}' +
     /* главные кнопки: проблеск раз в несколько секунд + мягкое пульсирующее кольцо */
     '.btn:not(.ghost):after,.b:not(.ghost):not([disabled]):after{animation:bfxSweep 5s ease-in-out 1.2s infinite}' +
     '@keyframes bfxSweep{0%{left:-70%}22%,100%{left:130%}}' +
     '#yes,#start,#open,#msend,#gateBtn{animation:bfxRing 2.6s ease-out infinite}' +
-    '#yes:hover,#start:hover,#open:hover,#msend:hover,#gateBtn:hover,#yes:focus,#start:focus,#open:focus,#msend:focus,#gateBtn:focus{animation:none}' +
+    '@media (hover:hover) and (pointer:fine){#yes:hover,#start:hover,#open:hover,#msend:hover,#gateBtn:hover{animation:none}}#yes:focus-visible,#start:focus-visible,#open:focus-visible,#msend:focus-visible,#gateBtn:focus-visible{animation:none}' +
     '@keyframes bfxRing{0%{box-shadow:0 4px 18px #3f464f33,0 0 0 0 #8a929b99}70%,100%{box-shadow:0 4px 18px #3f464f33,0 0 0 16px #8a929b00}}' +
     /* волна от места нажатия */
     '.btn>.rip,.b>.rip,.rip{position:absolute!important;border-radius:50%;background:currentColor;opacity:.28;transform:scale(0);pointer-events:none;z-index:0;animation:bfxRip .65s ease-out forwards}' +

@@ -393,7 +393,7 @@
     st.textContent = '.snd{position:fixed;top:max(10px,env(safe-area-inset-top));right:max(10px,env(safe-area-inset-right));z-index:30;width:44px;height:44px;border-radius:50%;' +
       'border:1px solid var(--s4,#aeb5bc);background:#ffffffdd;color:var(--s5,#5f666e);cursor:pointer;padding:0;display:flex;align-items:center;justify-content:center;' +
       'box-shadow:0 4px 14px #3f464f44;-webkit-tap-highlight-color:transparent;transition:transform .15s}' +
-      '.snd:hover,.snd:focus{transform:scale(1.08);box-shadow:0 6px 18px #3f464f66;outline:none}.snd:active{transform:scale(.92)}.snd svg{width:22px;height:22px}.snd .w{display:none}.snd.on .w{display:inline}.snd.on .x{display:none}' +
+      ''+'@media (hover:hover) and (pointer:fine){.snd:hover{transform:scale(1.08);box-shadow:0 6px 18px #3f464f66}}.snd:focus-visible{transform:scale(1.08);box-shadow:0 6px 18px #3f464f66;outline:none}.snd:focus:not(:focus-visible){outline:none}.snd:active{transform:scale(.92)}.snd svg{width:22px;height:22px}.snd .w{display:none}.snd.on .w{display:inline}.snd.on .x{display:none}' +
       '.snd.on{background:#fff;color:#b04458}';
     document.head.appendChild(st);
     btn = document.createElement('button'); btn.type = 'button'; btn.id = 'snd';
@@ -425,9 +425,27 @@
         ctx.onstatechange = auto; setTimeout(auto, 0);
       } catch (e) {}
     }
+    /* вернулись из другого приложения/вкладки (например, из Telegram): iOS оставляет звук «прерванным» — будим его и запускаем музыку заново */
+    var wakeArmed = false;
+    function wake() {
+      if (!ctx || !on || held) return;
+      var go = function () { if (on && !held && ctx.state === 'running' && E) E.start(E.name || want, E.name ? E.step : wantFrom); };
+      var p; try { p = ctx.resume(); } catch (e) {}
+      if (p && p.then) p.then(go, function () {}); else go();
+      if (ctx.state !== 'running') armWake();
+    }
+    function armWake() {   /* если сама вернуть звук не вышло — сделаем это при первом касании */
+      if (wakeArmed || !ctx) return; wakeArmed = true;
+      var h = function () { if (ctx.state === 'running') { off(); return; } wake(); };
+      var off = function () { wakeArmed = false; evs.forEach(function (n) { document.removeEventListener(n, h, true); }); };
+      evs.forEach(function (n) { document.addEventListener(n, h, true); });
+      ctx.addEventListener('statechange', function sc() { if (ctx.state === 'running') { ctx.removeEventListener('statechange', sc); off(); } });
+    }
     document.addEventListener('visibilitychange', function () {
       if (!ctx) return;
-      if (document.hidden) ctx.suspend(); else if (on) ctx.resume();
+      if (document.hidden) { try { ctx.suspend(); } catch (e) {} } else wake();
     });
+    window.addEventListener('pageshow', wake);
+    window.addEventListener('focus', wake);
   }
 })();
