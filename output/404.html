@@ -34,28 +34,28 @@ body{margin:0;min-height:100vh;padding:clamp(14px,4vw,40px) clamp(10px,3vw,24px)
 .stage{display:block;width:100%;height:auto;overflow:visible}
 .skin{fill:var(--skin)}.hairB{fill:var(--hairB)}.hairB2{fill:var(--hairB2)}.hairG{fill:var(--hairG)}.hairG2{fill:var(--hairG2)}.eyeB{fill:var(--eyeB)}.eyeG{fill:var(--eyeG)}
 /* ---------- пара: вальс-вращение ---------- */
-.couple{transform-origin:150px 372px;animation:drift 6s ease-in-out infinite alternate}
-.skirt{transform-origin:192px 204px;animation:swirl 2.4s cubic-bezier(.45,0,.55,1) infinite alternate}
-.bbody{transform-origin:192px 200px;animation:turn 2.4s cubic-bezier(.45,0,.55,1) infinite alternate}
-.hair{transform-origin:192px 96px;animation:hairfly 2.4s cubic-bezier(.45,0,.55,1) infinite alternate}
-.legL{transform-origin:92px 214px;animation:step 1.2s ease-in-out infinite}
-.legR{transform-origin:110px 214px;animation:step 1.2s ease-in-out infinite;animation-delay:-.6s}
-.gbody{animation:bob 1.2s ease-in-out infinite}
-.quiff{transform-origin:100px 80px;animation:quiff 2.4s ease-in-out infinite alternate}
-.tw{animation:twinkle 2.4s ease-in-out infinite;transform-box:fill-box;transform-origin:center}.tw:nth-child(2n){animation-delay:-.8s}.tw:nth-child(3n){animation-delay:-1.6s}
+.couple{transform-origin:150px 372px;animation:drift 8s ease-in-out infinite alternate}
+.skirt{transform-origin:192px 204px;animation:swirl 3.6s cubic-bezier(.45,0,.55,1) infinite alternate}
+.bbody{transform-origin:192px 200px;animation:turn 3.6s cubic-bezier(.45,0,.55,1) infinite alternate}
+.hair{transform-origin:192px 96px;animation:hairfly 3.6s cubic-bezier(.45,0,.55,1) infinite alternate}
+.legL{transform-origin:92px 214px;animation:step 2s ease-in-out infinite}
+.legR{transform-origin:110px 214px;animation:step 2s ease-in-out infinite;animation-delay:-1s}
+.gbody{animation:bob 2s ease-in-out infinite}
+.quiff{transform-origin:100px 80px;animation:quiff 3.6s ease-in-out infinite alternate}
+.tw{animation:twinkle 3.6s ease-in-out infinite;transform-box:fill-box;transform-origin:center}.tw:nth-child(2n){animation-delay:-1.2s}.tw:nth-child(3n){animation-delay:-2.4s}
 .heart{opacity:0;animation:rise 4s ease-in infinite}.h2{animation-delay:1.3s}.h3{animation-delay:2.6s}
-.chand{transform-origin:150px 0;animation:swing 6s ease-in-out infinite alternate}
+.chand{transform-origin:150px 0;animation:swing 8s ease-in-out infinite alternate}
 .floor-glow{animation:ring 5s ease-in-out infinite alternate;transform-origin:150px 400px}
-@keyframes drift{from{transform:translateX(-8px) rotate(-1.4deg)}to{transform:translateX(8px) rotate(1.4deg)}}
-@keyframes swirl{from{transform:scaleX(.78) skewX(-4deg)}to{transform:scaleX(1.06) skewX(5deg)}}
-@keyframes turn{from{transform:scaleX(.9)}to{transform:scaleX(1)}}
-@keyframes hairfly{from{transform:rotate(-7deg) scaleX(.9)}to{transform:rotate(9deg) scaleX(1.06)}}
-@keyframes step{0%,100%{transform:rotate(-5deg)}50%{transform:rotate(6deg)}}
-@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}
-@keyframes quiff{from{transform:rotate(-3deg)}to{transform:rotate(3deg)}}
+@keyframes drift{from{transform:translateX(-5px) rotate(-.8deg)}to{transform:translateX(5px) rotate(.8deg)}}
+@keyframes swirl{from{transform:scaleX(.88) skewX(-2deg)}to{transform:scaleX(1.03) skewX(2.5deg)}}
+@keyframes turn{from{transform:scaleX(.95)}to{transform:scaleX(1)}}
+@keyframes hairfly{from{transform:rotate(-4deg) scaleX(.95)}to{transform:rotate(5deg) scaleX(1.03)}}
+@keyframes step{0%,100%{transform:rotate(-3deg)}50%{transform:rotate(3.5deg)}}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-2.5px)}}
+@keyframes quiff{from{transform:rotate(-2deg)}to{transform:rotate(2deg)}}
 @keyframes twinkle{0%,100%{opacity:.2;transform:scale(.6)}50%{opacity:1;transform:scale(1.15)}}
 @keyframes rise{0%{opacity:0;transform:translateY(0) scale(.5)}15%{opacity:1}100%{opacity:0;transform:translateY(-60px) scale(1.2)}}
-@keyframes swing{from{transform:rotate(-2deg)}to{transform:rotate(2deg)}}
+@keyframes swing{from{transform:rotate(-1.2deg)}to{transform:rotate(1.2deg)}}
 @keyframes ring{from{transform:scaleX(.92)}to{transform:scaleX(1.04)}}
 
 .playing .stagebox{max-width:150px}.playing .big{font-size:clamp(40px,12vw,56px);margin-top:14px}.playing .sub{display:none}
