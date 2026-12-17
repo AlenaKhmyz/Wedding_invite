@@ -24,7 +24,7 @@
   /* переходы по внутренним ссылкам */
   document.addEventListener('click', function (e) {
     if (e.defaultPrevented || e.button > 0 || e.metaKey || e.ctrlKey || e.shiftKey || !e.target.closest) return;
-    var a = e.target.closest('a'); if (!a) return;
+    var a = e.target.closest('a'); if (!a || a.hasAttribute('data-nocv')) return;
     var back = a.classList.contains('back'), href = a.getAttribute('href');
     if (!back && (!href || a.target === '_blank' || a.protocol !== location.protocol || a.host !== location.host || a.pathname === location.pathname)) return;
     e.preventDefault();

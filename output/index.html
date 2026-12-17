@@ -1027,7 +1027,7 @@ html.cv-closed .cv-seal{opacity:1;transform:scale(1);transition:opacity .3s .35s
   /* переходы по внутренним ссылкам */
   document.addEventListener('click', function (e) {
     if (e.defaultPrevented || e.button > 0 || e.metaKey || e.ctrlKey || e.shiftKey || !e.target.closest) return;
-    var a = e.target.closest('a'); if (!a) return;
+    var a = e.target.closest('a'); if (!a || a.hasAttribute('data-nocv')) return;
     var back = a.classList.contains('back'), href = a.getAttribute('href');
     if (!back && (!href || a.target === '_blank' || a.protocol !== location.protocol || a.host !== location.host || a.pathname === location.pathname)) return;
     e.preventDefault();
@@ -1242,7 +1242,7 @@ html.cv-closed .cv-seal{opacity:1;transform:scale(1);transition:opacity .3s .35s
     var hearts = document.querySelectorAll('.lv');
     for (var h = 0; h < hearts.length; h++) {
       var a = hearts[h];
-      if (lvOn) { a.href = '?name=' + encodeURIComponent(guest) + '&view=love'; a.onclick = function (e) { e.preventDefault(); openLove(true); }; }
+      if (lvOn) { a.href = '?name=' + encodeURIComponent(guest) + '&view=love'; a.onclick = function (e) { e.preventDefault(); openLove(true, true); }; }
       else { a.removeAttribute('href'); a.removeAttribute('title'); a.setAttribute('aria-disabled', 'true'); a.className += ' off'; }
     }
     if (lvOn) { try { localStorage.setItem('loveName', guest); } catch (e) {} }
@@ -1254,8 +1254,13 @@ html.cv-closed .cv-seal{opacity:1;transform:scale(1);transition:opacity .3s .35s
       if (on) q += (q.indexOf('?') < 0 ? '?' : '&') + 'view=love';
       return window.location.pathname + q + window.location.hash;
     }
-    function openLove(push) {
-      if (loveFrame || !lvOn) return;
+    var cvBusy = false;
+    function openLove(push, animate) {
+      if (loveFrame || !lvOn || cvBusy) return;
+      if (animate && window.CV) { cvBusy = true; CV.close(function () { cvBusy = false; openNow(push, true); }); }
+      else openNow(push, false);
+    }
+    function openNow(push, animate) {
       loveFrame = document.createElement('iframe');
       loveFrame.src = 'love/index.html?name=' + encodeURIComponent(guest);
       loveFrame.title = 'секретная страница';
@@ -1264,19 +1269,29 @@ html.cv-closed .cv-seal{opacity:1;transform:scale(1);transition:opacity .3s .35s
       loveStyle = document.body.style.overflow; document.body.style.overflow = 'hidden';
       document.body.appendChild(loveFrame);
       try { history[push ? 'pushState' : 'replaceState']({ love: 1 }, '', setView(true)); } catch (e) {}
+      if (animate && window.CV) {   /* занавес раскрываем, когда секретная страница загрузилась */
+        var done = false, fin = function () { if (!done) { done = true; CV.open(250); } };
+        loveFrame.addEventListener('load', function () { setTimeout(fin, 250); });
+        setTimeout(fin, 2500);
+      }
     }
-    function closeLove() {
+    function closeLove(animate) {
+      if (!loveFrame || cvBusy) return;
+      if (animate && window.CV) { cvBusy = true; CV.close(function () { cvBusy = false; closeNow(); CV.open(150); }); }
+      else closeNow();
+    }
+    function closeNow() {
       if (!loveFrame) return;
       loveFrame.parentNode.removeChild(loveFrame); loveFrame = null;
       document.body.style.overflow = loveStyle;
       try { if (window.SFX && SFX.release) SFX.release(); } catch (e) {}
     }
     window.openLove = openLove;
-    window.addEventListener('popstate', function () { if (/[?&]view=love/.test(window.location.search)) openLove(false); else closeLove(); });
+    window.addEventListener('popstate', function () { if (/[?&]view=love/.test(window.location.search)) openLove(false, true); else closeLove(true); });
     window.addEventListener('message', function (e) {
       if (e.origin !== window.location.origin || e.data !== 'love-close') return;
       if (history.state && history.state.love) history.back();
-      else { try { history.replaceState(null, '', setView(false)); } catch (x) {} closeLove(); }
+      else { try { history.replaceState(null, '', setView(false)); } catch (x) {} closeLove(true); }
     });
     if (/[?&]view=love/.test(window.location.search)) {
       if (lvOn) openLove(false); else { try { history.replaceState(null, '', setView(false)); } catch (x) {} }
