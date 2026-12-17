@@ -161,6 +161,10 @@ h2:before,h2:after{content:"";display:inline-block;width:clamp(16px,6vw,34px);he
 .lv.off{cursor:default;pointer-events:none}.lv.pulse{animation:beat 1s ease-in-out infinite;color:#c4505f!important}
 @keyframes beat{0%,100%{transform:scale(1)}50%{transform:scale(1.5)}}
 .foot{margin-top:52px;padding:0 clamp(40px,12vw,76px);font-size:.78em;color:var(--ink2)}
+.qr{display:none;margin:18px auto 0;text-align:center}
+.qr img{display:block;width:176px;height:176px;margin:0 auto 8px;border-radius:13%;box-shadow:0 6px 20px #3f464f44}
+.qr small{display:block;font-size:.8em;color:var(--ink2);line-height:1.4}
+@media (min-width:1024px){.qr{display:block}}
 .kpad{display:none;margin:12px auto 0;max-width:260px}
 .kpad .kr{display:flex;justify-content:center;gap:6px;margin:6px 0}
 .kpad button{min-width:44px;height:44px;border-radius:12px;border:1px solid var(--s4,#aeb5bc);background:#ffffffcc;color:var(--ink,#2b3138);font:700 16px 'JetBrains Mono',ui-monospace,Menlo,monospace;cursor:pointer;padding:0 8px;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
@@ -491,6 +495,7 @@ html.love-open *,html.love-open *:before,html.love-open *:after{animation-play-s
       <a class="btn ghost" id="no" href="https://t.me/{{telegram}}"><span class="cmd">git stash</span><span class="big">Нет, не смогу</span></a>
     </div>
     <p class="small"><span data-v="Вопросы? Напишите нам в личные сообщения">Вопросы? Напиши нам в личные сообщения</span>: <a class="contact" href="https://t.me/{{telegram}}" target="_blank" rel="noopener">@{{telegram}}</a><br>Общий чат гостей: <a class="contact" href="{{chat_url}}" target="_blank" rel="noopener">вступить в группу в Telegram</a></p>
+    <div class="qr"><img src="qr.png" width="176" height="176" alt="QR-код для вступления в общий чат гостей в Telegram" loading="lazy"><small><span data-v="Наведите камеру телефона, чтобы вступить в общий чат">Наведи камеру телефона, чтобы вступить в общий чат</span></small></div>
   </section>
 
   <div class="cats rv">

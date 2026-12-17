@@ -137,6 +137,8 @@ if love_src.exists() and templates:
 # главная страница = превью приглашения (первый шаблон, первый гость)
 if links:
     (out / "index.html").write_text((out / links[0][2]).read_text(encoding="utf-8"), encoding="utf-8")
+_qr = root / "assets" / "qr.png"
+if _qr.exists(): shutil.copy(_qr, out / "qr.png")
 _pv = root / "assets" / "preview.png"
 if _pv.exists(): shutil.copy(_pv, out / "preview.png")
 print(f"Готово: {len(links)} страниц → {out}")
