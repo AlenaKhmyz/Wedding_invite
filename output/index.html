@@ -120,6 +120,7 @@ h2:before,h2:after{content:"";display:inline-block;width:clamp(16px,6vw,34px);he
 .maps{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:16px}
 .maps.top{margin:0 0 16px}
 .maps.top .btn{width:100%}
+.maps:not(.top){flex-wrap:nowrap}.maps:not(.top) .btn{flex:1 1 0;width:auto;min-width:0;padding-left:10px;padding-right:10px;white-space:nowrap;gap:8px;font-size:clamp(11px,3.1vw,14px)}
 .ic{width:1.25em;height:1.25em;vertical-align:-.28em;margin-right:8px;flex:none}
 .maps .btn{display:inline-flex;align-items:center;justify-content:center;width:min(100%,230px);box-sizing:border-box}
 .venue{background:#fff;border:1px solid var(--s4);border-radius:14px;padding:20px 18px;box-shadow:0 4px 18px #3f464f14;text-align:center}
@@ -461,7 +462,7 @@ html.cv-closed .cv-seal{opacity:1;transform:scale(1);transition:opacity .3s .35s
     </figure>
     <div class="maps">
       <a class="btn ghost" id="gmaps" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&amp;query=54.001023,27.610980"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path fill="#34A853" d="M12 2a7 7 0 0 0-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 0 0-7-7z"/><path fill="#FBBC04" d="M5 9a7 7 0 0 1 2.1-5L12 9z"/><path fill="#EA4335" d="M12 2a7 7 0 0 1 7 7h-7z" opacity=".0"/><path fill="#4285F4" d="M19 9a7 7 0 0 0-7-7v7z"/><path fill="#EA4335" d="M7.1 4A7 7 0 0 1 12 2v7z"/><circle cx="12" cy="9" r="2.8" fill="#fff"/></svg>Google Maps</a>
-      <a class="btn ghost" id="ymaps" target="_blank" rel="noopener" href="https://yandex.by/maps/?ll=27.610980%2C54.001023&amp;mode=poi&amp;poi%5Bpoint%5D=27.610698%2C54.001052&amp;poi%5Buri%5D=ymapsbm1%3A%2F%2Forg%3Foid%3D202560351112&amp;pt=27.610980%2C54.001023&amp;z=16"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path fill="#FC3F1D" d="M12 1.5a7.8 7.8 0 0 0-7.8 7.8c0 5.4 7.8 13.2 7.8 13.2s7.8-7.8 7.8-13.2A7.8 7.8 0 0 0 12 1.5z"/><circle cx="12" cy="9.3" r="3" fill="#fff"/></svg>Открыть на Яндекс.Картах</a>
+      <a class="btn ghost" id="ymaps" target="_blank" rel="noopener" href="https://yandex.by/maps/?ll=27.610980%2C54.001023&amp;mode=poi&amp;poi%5Bpoint%5D=27.610698%2C54.001052&amp;poi%5Buri%5D=ymapsbm1%3A%2F%2Forg%3Foid%3D202560351112&amp;pt=27.610980%2C54.001023&amp;z=16"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path fill="#FC3F1D" d="M12 1.5a7.8 7.8 0 0 0-7.8 7.8c0 5.4 7.8 13.2 7.8 13.2s7.8-7.8 7.8-13.2A7.8 7.8 0 0 0 12 1.5z"/><circle cx="12" cy="9.3" r="3" fill="#fff"/></svg>Яндекс Карты</a>
     </div>
   </section>
 
