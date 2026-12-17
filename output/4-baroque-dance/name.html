@@ -204,6 +204,8 @@ html.gate-on .card{opacity:0}
   *,*:before,*:after{animation-duration:.001s!important;animation-iteration-count:1!important;transition:none!important}
   .js .rv{opacity:1;transform:none}
 }
+html.love-open body>*:not(iframe):not(.cv-seal){visibility:hidden}
+html.love-open *,html.love-open *:before,html.love-open *:after{animation-play-state:paused!important}
 @media print{#fx,.toast,.more{display:none}body{background:#fff}body:before{display:none}}
 </style>
 <style>
@@ -1271,8 +1273,10 @@ html.cv-closed .cv-seal{opacity:1;transform:scale(1);transition:opacity .3s .35s
       raf = window.requestAnimationFrame(frame);
     };
     frame();
+    window.fxPause = function (p) { window.cancelAnimationFrame(raf); if (!p && !document.hidden) frame(); };
     document.addEventListener('visibilitychange', function () {
-      if (document.hidden) window.cancelAnimationFrame(raf); else frame();
+      window.cancelAnimationFrame(raf);
+      if (!document.hidden && !document.documentElement.classList.contains('love-open')) frame();
     });
   } else { window.burst = function () {}; }
 
@@ -1328,6 +1332,7 @@ html.cv-closed .cv-seal{opacity:1;transform:scale(1);transition:opacity .3s .35s
       loveFrame.style.cssText = 'position:fixed;left:0;top:0;width:100%;height:100%;border:0;z-index:2147483000;background:#d9dde3';
       try { if (window.SFX && SFX.hold) SFX.hold(); } catch (e) {}
       loveStyle = document.body.style.overflow; document.body.style.overflow = 'hidden';
+      document.documentElement.classList.add('love-open'); try { if (window.fxPause) fxPause(true); } catch (e) {}
       document.body.appendChild(loveFrame);
       try { history[push ? 'pushState' : 'replaceState']({ love: 1 }, '', setView(true)); } catch (e) {}
       if (animate && window.CV) {   /* занавес раскрываем, когда секретная страница загрузилась */
@@ -1345,6 +1350,7 @@ html.cv-closed .cv-seal{opacity:1;transform:scale(1);transition:opacity .3s .35s
       if (!loveFrame) return;
       loveFrame.parentNode.removeChild(loveFrame); loveFrame = null;
       document.body.style.overflow = loveStyle;
+      document.documentElement.classList.remove('love-open'); try { if (window.fxPause) fxPause(false); } catch (e) {}
       try { if (window.SFX && SFX.release) SFX.release(); } catch (e) {}
     }
     window.openLove = openLove;
