@@ -210,7 +210,6 @@ html.gate-on .card{opacity:0}
   .js .rv{opacity:1;transform:none}
 }
 html.love-open body>*:not(iframe):not(.cv-seal){visibility:hidden}
-html.love-open *,html.love-open *:before,html.love-open *:after{animation-play-state:paused!important}
 @media print{#fx,.toast,.more{display:none}body{background:#fff}body:before{display:none}}
 </style>
 <style>
@@ -1077,13 +1076,13 @@ html.cv-closed .cv-seal{opacity:1;transform:scale(1);transition:opacity .3s .35s
     while ((m = RE.exec(s))) {
       if (TEXTSYM.test(m[0])) continue;
       any = true;
-      if (m.index > last) frag.appendChild(document.createTextNode(s.slice(last, m.index)));
+      if (m.index > last) frag.appendChild(document.createTextNode(s.slice(last, m.index).replace(/[ \t]+$/, '\u00A0')));   /* пробел перед эмодзи — неразрывный: смайлик не уезжает на другую строку */
       var i = document.createElement('i'); i.className = 'emo'; i.textContent = m[0]; frag.appendChild(i);
       last = m.index + m[0].length;
     }
     RE.lastIndex = 0;
     if (!any) return;
-    if (last < s.length) frag.appendChild(document.createTextNode(s.slice(last)));
+    if (last < s.length) frag.appendChild(document.createTextNode(s.slice(last).replace(/^[ \t]+/, '\u00A0')));
     t.parentNode.replaceChild(frag, t);
   }
   function scan(root) {
@@ -1165,7 +1164,7 @@ html.cv-closed .cv-seal{opacity:1;transform:scale(1);transition:opacity .3s .35s
   function toast(msg, ms, quiet) {
     if (!quiet) snd('toast');
     toastEl.textContent = msg; toastEl.className = 'toast on';
-    if (ms > 5000) {   /* длинное уведомление можно закрыть: тап по нему, ×, Esc */
+    {   /* любое уведомление можно закрыть: тап по нему, ×, Esc */
       toastEl.className += ' cl';
       var x = document.createElement('button'); x.type = 'button'; x.className = 'tx'; x.textContent = '×'; x.setAttribute('aria-label', 'Закрыть'); toastEl.appendChild(x);
     }

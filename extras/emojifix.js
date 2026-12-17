@@ -23,13 +23,13 @@
     while ((m = RE.exec(s))) {
       if (TEXTSYM.test(m[0])) continue;
       any = true;
-      if (m.index > last) frag.appendChild(document.createTextNode(s.slice(last, m.index)));
+      if (m.index > last) frag.appendChild(document.createTextNode(s.slice(last, m.index).replace(/[ \t]+$/, '\u00A0')));   /* пробел перед эмодзи — неразрывный: смайлик не уезжает на другую строку */
       var i = document.createElement('i'); i.className = 'emo'; i.textContent = m[0]; frag.appendChild(i);
       last = m.index + m[0].length;
     }
     RE.lastIndex = 0;
     if (!any) return;
-    if (last < s.length) frag.appendChild(document.createTextNode(s.slice(last)));
+    if (last < s.length) frag.appendChild(document.createTextNode(s.slice(last).replace(/^[ \t]+/, '\u00A0')));
     t.parentNode.replaceChild(frag, t);
   }
   function scan(root) {

@@ -210,7 +210,6 @@ html.gate-on .card{opacity:0}
   .js .rv{opacity:1;transform:none}
 }
 html.love-open body>*:not(iframe):not(.cv-seal){visibility:hidden}
-html.love-open *,html.love-open *:before,html.love-open *:after{animation-play-state:paused!important}
 @media print{#fx,.toast,.more{display:none}body{background:#fff}body:before{display:none}}
 </style>
 <!--CURTAIN_HEAD-->
@@ -575,7 +574,7 @@ html.love-open *,html.love-open *:before,html.love-open *:after{animation-play-s
   function toast(msg, ms, quiet) {
     if (!quiet) snd('toast');
     toastEl.textContent = msg; toastEl.className = 'toast on';
-    if (ms > 5000) {   /* длинное уведомление можно закрыть: тап по нему, ×, Esc */
+    {   /* любое уведомление можно закрыть: тап по нему, ×, Esc */
       toastEl.className += ' cl';
       var x = document.createElement('button'); x.type = 'button'; x.className = 'tx'; x.textContent = '×'; x.setAttribute('aria-label', 'Закрыть'); toastEl.appendChild(x);
     }
